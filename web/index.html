@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ArPhonex — Arabic Phonetic Matching Playground</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -61,7 +64,9 @@
       --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -158,7 +163,9 @@
     }
 
     @media (max-width: 640px) {
-      .meta-tag { display: none; }
+      .meta-tag {
+        display: none;
+      }
     }
 
     .theme-btn {
@@ -175,7 +182,10 @@
       transition: all 0.15s;
     }
 
-    .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .theme-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
 
     /* Main Layout */
     .container {
@@ -210,19 +220,41 @@
       transition: all 0.16s ease;
     }
 
-    .tab-btn:hover { color: var(--text); background: var(--surface-subtle); }
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
     .tab-btn.active {
       background: var(--primary);
       color: #ffffff;
       box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
     }
+
     [data-theme="dark"] .tab-btn.active {
       color: #06201e;
     }
 
-    .panel { display: none; animation: fadeIn 0.18s ease; }
-    .panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
     /* Cards */
     .card {
@@ -264,7 +296,8 @@
       align-items: center;
     }
 
-    input[type="text"], textarea {
+    input[type="text"],
+    textarea {
       width: 100%;
       background: var(--surface-subtle);
       border: 1.5px solid var(--border);
@@ -277,7 +310,8 @@
       transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
 
-    input[type="text"]:focus, textarea:focus {
+    input[type="text"]:focus,
+    textarea:focus {
       background: var(--surface);
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
@@ -369,16 +403,30 @@
       gap: 6px;
     }
 
-    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
 
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
     }
-    [data-theme="dark"] .btn-primary { color: #06201e; }
-    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #ffffff; }
-    [data-theme="dark"] .btn-primary:hover { color: #06201e; }
+
+    [data-theme="dark"] .btn-primary {
+      color: #06201e;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary:hover {
+      color: #06201e;
+    }
 
     /* Pipeline Stepper */
     .pipeline {
@@ -389,10 +437,15 @@
     }
 
     @media (max-width: 780px) {
-      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .pipeline {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
+
     @media (max-width: 480px) {
-      .pipeline { grid-template-columns: 1fr; }
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
     }
 
     .step-card {
@@ -479,7 +532,9 @@
     }
 
     @media (max-width: 680px) {
-      .compare-grid { grid-template-columns: 1fr; }
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .mini-key {
@@ -511,9 +566,23 @@
       font-size: 1.02rem;
     }
 
-    .verdict.match { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok); }
-    .verdict.nomatch { background: var(--bad-bg); border: 1px solid var(--bad-border); color: var(--bad); }
-    .verdict.neutral { background: var(--surface-subtle); border: 1px solid var(--border); color: var(--muted); }
+    .verdict.match {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+    }
+
+    .verdict.nomatch {
+      background: var(--bad-bg);
+      border: 1px solid var(--bad-border);
+      color: var(--bad);
+    }
+
+    .verdict.neutral {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
 
     .verdict-meta {
       font-family: var(--font-mono);
@@ -530,7 +599,10 @@
       flex-wrap: wrap;
     }
 
-    .search-toolbar .input-wrap { flex: 1; min-width: 240px; }
+    .search-toolbar .input-wrap {
+      flex: 1;
+      min-width: 240px;
+    }
 
     .add-drawer {
       margin-top: 14px;
@@ -541,7 +613,10 @@
       display: none;
     }
 
-    .add-drawer.open { display: block; animation: fadeIn 0.15s ease; }
+    .add-drawer.open {
+      display: block;
+      animation: fadeIn 0.15s ease;
+    }
 
     .add-actions {
       display: flex;
@@ -632,6 +707,7 @@
     }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <div class="topbar-inner">
@@ -661,7 +737,8 @@
       <div class="card">
         <label class="field-label" for="single-input">أدخل أي اسم أو نص عربي لتجربة التشفير الصوتي:</label>
         <div class="input-wrap">
-          <input id="single-input" type="text" value="ناصر عبد الرحمن الشافعي" placeholder="مثال: ناصر، إبراهيم، عبد الله، فؤاد..." />
+          <input id="single-input" type="text" value="ناصر عبد الرحمن الشافعي"
+            placeholder="مثال: ناصر، إبراهيم، عبد الله، فؤاد..." />
         </div>
 
         <div class="presets">
@@ -760,13 +837,15 @@
 
         <div class="search-toolbar">
           <div class="input-wrap">
-            <input id="search-input" type="text" value="ناصر" placeholder="ابحث بأخطاء إملائية أو بدون همزات أو بدون ال..." />
+            <input id="search-input" type="text" value="ناصر"
+              placeholder="ابحث بأخطاء إملائية أو بدون همزات أو بدون ال..." />
           </div>
         </div>
 
         <div id="add-drawer" class="add-drawer">
           <label class="field-label" for="new-names-input">أضف اسماً واحداً أو الصق عدة أسماء (كل اسم في سطر):</label>
-          <textarea id="new-names-input" rows="3" placeholder="مثال:&#10;ناصر الدين الألباني&#10;أحمد عبد الناصر&#10;مصطفى محمود"></textarea>
+          <textarea id="new-names-input" rows="3"
+            placeholder="مثال:&#10;ناصر الدين الألباني&#10;أحمد عبد الناصر&#10;مصطفى محمود"></textarea>
           <div class="add-actions">
             <span id="add-feedback" style="font-size:0.84rem; color:var(--ok); font-weight:600;"></span>
             <div style="display:flex; gap:8px;">
@@ -800,6 +879,15 @@
   <script src="arphonex.js"></script>
   <script>
     const { encode, explain, levenshtein } = window.ArPhonex;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     // Theme toggle
     const themeBtn = document.getElementById("theme-toggle");
@@ -1086,10 +1174,10 @@
         .map(
           (r) => `
           <div class="result-item">
-            <span class="result-name">${r.name}</span>
+            <span class="result-name">${escapeHtml(r.name)}</span>
             <div class="result-tags">
-              <span class="tag tag-key">${r.key}</span>
-              <span class="tag tag-dist">dist: ${r.dist}</span>
+              <span class="tag tag-key">${escapeHtml(r.key)}</span>
+              <span class="tag tag-dist">dist: ${Number(r.dist)}</span>
             </div>
           </div>`
         )
@@ -1111,4 +1199,5 @@
     loadFullDataset();
   </script>
 </body>
+
 </html>
