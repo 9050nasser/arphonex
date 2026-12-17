@@ -643,7 +643,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <span class="meta-tag">O(n) · Python = PG16 = JS</span>
+        <span class="meta-tag">O(n) · 52K Names · Python = PG16 = JS = PHP</span>
         <button id="theme-toggle" class="theme-btn" title="تبديل الوضع الليلي / النهاري">🌙</button>
       </div>
     </div>
@@ -939,14 +939,29 @@
       "ذكي رستم", "زكي نجيب محمود", "رائد منصور", "نائل الشافعي"
     ];
 
-    function indexNames(list) {
-      return list.map((name) => {
+    function buildIndex(list) {
+      const records = new Array(list.length);
+      const tokenIndex = new Map();
+      for (let i = 0; i < list.length; i++) {
+        const name = list[i];
         const key = encode(name);
-        return { name, key, tokens: key ? key.split(" ") : [] };
-      });
+        const tokens = key ? key.split(" ") : [];
+        records[i] = { name, key, tokens };
+        for (let t = 0; t < tokens.length; t++) {
+          const tok = tokens[t];
+          let bucket = tokenIndex.get(tok);
+          if (!bucket) {
+            bucket = [];
+            tokenIndex.set(tok, bucket);
+          }
+          bucket.push(i);
+        }
+      }
+      return { records, tokenIndex };
     }
 
-    let directory = indexNames(DEFAULT_NAMES);
+    let baseNames = [...DEFAULT_NAMES];
+    let db = buildIndex(baseNames);
 
     const searchInput = document.getElementById("search-input");
     const searchKeyInfo = document.getElementById("search-key-info");
@@ -955,6 +970,23 @@
     const addDrawer = document.getElementById("add-drawer");
     const newNamesInput = document.getElementById("new-names-input");
     const addFeedback = document.getElementById("add-feedback");
+
+    // Automatically load the 52,154 real Arabic names dataset when served over HTTP(S)
+    async function loadFullDataset() {
+      try {
+        const res = await fetch("./arabic_names_52k.txt");
+        if (!res.ok) return;
+        const text = await res.text();
+        const lines = text.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        if (lines.length > 1000) {
+          baseNames = Array.from(new Set([...DEFAULT_NAMES, ...lines]));
+          db = buildIndex(baseNames);
+          updateSearch();
+        }
+      } catch (_) {
+        // Fallback silently to DEFAULT_NAMES when opened via file://
+      }
+    }
 
     document.getElementById("toggle-add").addEventListener("click", () => {
       addDrawer.classList.toggle("open");
@@ -967,11 +999,12 @@
         .map((s) => s.trim())
         .filter(Boolean);
       if (!lines.length) return;
-      const existing = new Set(directory.map((d) => d.name));
+      const existing = new Set(db.records.map((d) => d.name));
       const added = lines.filter((n) => !existing.has(n));
       if (added.length) {
-        directory = [...indexNames(added), ...directory];
-        addFeedback.textContent = `✓ تمت إضافة ${added.length} اسم بنجاح (الإجمالي: ${directory.length})`;
+        baseNames = [...added, ...baseNames];
+        db = buildIndex(baseNames);
+        addFeedback.textContent = `✓ تمت إضافة ${added.length} اسم بنجاح (الإجمالي: ${db.records.length.toLocaleString()})`;
       } else {
         addFeedback.textContent = "الأسماء موجودة بالفعل.";
       }
@@ -981,8 +1014,8 @@
     });
 
     document.getElementById("reset-db").addEventListener("click", () => {
-      directory = indexNames(DEFAULT_NAMES);
-      addFeedback.textContent = `تمت الاستعادة (${directory.length} اسم)`;
+      db = buildIndex(baseNames);
+      addFeedback.textContent = `تمت الاستعادة (${db.records.length.toLocaleString()} اسم)`;
       updateSearch();
       setTimeout(() => (addFeedback.textContent = ""), 2500);
     });
@@ -992,34 +1025,64 @@
       const t0 = performance.now();
       const qKey = encode(q);
       const qTokens = qKey ? qKey.split(" ") : [];
+      const totalCount = db.records.length;
 
       searchKeyInfo.innerHTML = `مفتاح البحث (ArPhonex): <strong style="color:var(--primary);font-family:var(--font-mono);direction:ltr;display:inline-block;">${qKey || "—"}</strong>`;
 
       if (!qTokens.length) {
-        searchStats.textContent = `إجمالي السجلات: ${directory.length} اسم`;
-        searchResults.innerHTML = `<div class="empty-state">اكتب أي اسم في خانة البحث بالأعلى للتجربة.</div>`;
+        searchStats.textContent = `المُفهرس: ${totalCount.toLocaleString()} اسم عربي`;
+        searchResults.innerHTML = `<div class="empty-state">اكتب أي اسم في خانة البحث بالأعلى للتجربة على ${totalCount.toLocaleString()} اسم عربي.</div>`;
         return;
       }
 
-      // Stage 1: Blocking by phonetic tokens
-      const candidates = directory.filter((rec) =>
-        qTokens.every((qt) => rec.tokens.some((rt) => rt.startsWith(qt)))
-      );
+      // Stage 1: O(1) Inverted Phonetic Index Blocking (exact token match, prefix fallback)
+      let candidateIds = null;
+      for (const qt of qTokens) {
+        let hits = db.tokenIndex.get(qt);
+        if (!hits) {
+          hits = [];
+          for (const [tok, ids] of db.tokenIndex.entries()) {
+            if (tok.startsWith(qt)) {
+              for (let j = 0; j < ids.length; j++) hits.push(ids[j]);
+              if (hits.length > 2000) break;
+            }
+          }
+        }
+        const hitSet = new Set(hits);
+        if (candidateIds === null) {
+          candidateIds = hitSet;
+        } else {
+          for (const id of candidateIds) {
+            if (!hitSet.has(id)) candidateIds.delete(id);
+          }
+        }
+        if (candidateIds.size === 0) break;
+      }
 
-      // Stage 2: Re-ranking by Levenshtein distance
-      const ranked = candidates
-        .map((rec) => ({ ...rec, dist: levenshtein(q, rec.name) }))
-        .sort((a, b) => a.dist - b.dist);
+      // Stage 2: Re-ranking by Levenshtein distance (Top 50)
+      const ranked = [];
+      if (candidateIds && candidateIds.size > 0) {
+        for (const id of candidateIds) {
+          const rec = db.records[id];
+          ranked.push({
+            name: rec.name,
+            key: rec.key,
+            dist: levenshtein(q, rec.name),
+          });
+        }
+        ranked.sort((a, b) => a.dist - b.dist);
+      }
 
-      const elapsedUs = ((performance.now() - t0) * 1000).toFixed(0);
-      searchStats.textContent = `النتائج: ${ranked.length} من ${directory.length} اسم (${elapsedUs} µs)`;
+      const elapsedMs = (performance.now() - t0).toFixed(2);
+      const shown = ranked.slice(0, 50);
+      searchStats.textContent = `النتائج: ${ranked.length.toLocaleString()} من ${totalCount.toLocaleString()} اسم (${elapsedMs} ms)`;
 
-      if (!ranked.length) {
+      if (!shown.length) {
         searchResults.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة صوتياً للمفتاح <strong style="font-family:var(--font-mono);">${qKey}</strong> — يمكنك إضافته من زر "+ إضافة أسماء للداتابيز" بالأعلى.</div>`;
         return;
       }
 
-      searchResults.innerHTML = ranked
+      searchResults.innerHTML = shown
         .map(
           (r) => `
           <div class="result-item">
@@ -1041,10 +1104,11 @@
       });
     });
 
-    // Initial render
+    // Initial render + load 52k dataset
     updateSingle();
     updateCompare();
     updateSearch();
+    loadFullDataset();
   </script>
 </body>
 </html>

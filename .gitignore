@@ -22,3 +22,4 @@ Thumbs.db
 # Raw cloned third-party repos (only curated arabic_names_52k.txt is tracked)
 datasets/mdanok_arabic_names/
 datasets/eslam_arabic_names/
+web/arabic_names_52k.txt
