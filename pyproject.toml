@@ -26,6 +26,11 @@ classifiers = [
     "Topic :: Text Processing :: Linguistic",
 ]
 
+[project.urls]
+Homepage = "https://9050nasser.github.io/arphonex/"
+Repository = "https://github.com/9050nasser/arphonex"
+Issues = "https://github.com/9050nasser/arphonex/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 
