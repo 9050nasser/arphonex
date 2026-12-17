@@ -1,0 +1,96 @@
+name: ArPhonex CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  python:
+    name: Python (pytest + Golden Suite)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install pytest
+      - run: pytest -v
+
+  javascript:
+    name: JavaScript (Node Golden Suite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test
+
+  postgres:
+    name: PostgreSQL 16 (Golden Suite Parity)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: arphonex_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install postgresql-client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Install ArPhonex SQL & verify Golden Suite
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d arphonex_ci -v ON_ERROR_STOP=1 -f sql/arphonex_postgres.sql
+          python - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+
+          vectors = json.loads(Path("test_vectors.json").read_text(encoding="utf-8"))
+          checks = []
+          for c in vectors["equivalent_pairs"]:
+              checks.append((c["a"], c["expected"], 8, True))
+              checks.append((c["b"], c["expected"], 8, True))
+          for c in vectors["negative_pairs"]:
+              checks.append((c["a"], c["expected_a"], 8, True))
+              checks.append((c["b"], c["expected_b"], 8, True))
+          for c in vectors["single_cases"]:
+              checks.append((c["input"], c["expected"], c["max_length"], c["per_word"]))
+
+          q = lambda s: "'" + s.replace("'", "''") + "'"
+          rows = ",\n".join(
+              f"({i}, {q(inp)}, {q(exp)}, {ml}, {'true' if pw else 'false'})"
+              for i, (inp, exp, ml, pw) in enumerate(checks, 1)
+          )
+          sql = f"""
+          WITH cases(id, inp, expected, ml, pw) AS (VALUES {rows})
+          SELECT id, expected, arphonex_encode(inp, ml, pw)
+          FROM cases
+          WHERE arphonex_encode(inp, ml, pw) IS DISTINCT FROM expected;
+          """
+          res = subprocess.run(
+              ["psql", "-h", "localhost", "-U", "postgres", "-d", "arphonex_ci", "-v", "ON_ERROR_STOP=1", "-t", "-A"],
+              input=sql, text=True, capture_output=True, check=True,
+          )
+          if res.stdout.strip():
+              print("Mismatches:\n" + res.stdout)
+              sys.exit(1)
+          print(f"[OK] PostgreSQL CI passed 100% ({len(checks)} assertions)")
+          PY

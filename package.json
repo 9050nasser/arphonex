@@ -1,0 +1,25 @@
+{
+  "name": "arphonex",
+  "version": "0.2.0",
+  "description": "Lightweight, deterministic, O(n) Arabic phonetic encoding algorithm for database indexing and fuzzy search.",
+  "main": "web/arphonex.js",
+  "files": [
+    "web/arphonex.js",
+    "SPEC.md",
+    "test_vectors.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node web/test_vectors.js"
+  },
+  "keywords": [
+    "arabic",
+    "phonetic",
+    "soundex",
+    "fuzzy-search",
+    "nlp",
+    "postgresql"
+  ],
+  "license": "MIT"
+}

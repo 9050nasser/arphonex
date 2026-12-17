@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArPhonex — Arabic Phonetic Matching Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --bad: #be123c;
+      --bad-bg: #fff1f2;
+      --bad-border: #fecdd3;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c111b;
+      --surface: #131a27;
+      --surface-subtle: #1b2435;
+      --border: #243047;
+      --border-strong: #334361;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #2dd4bf;
+      --primary-hover: #5eead4;
+      --primary-soft: rgba(45, 212, 191, 0.1);
+      --primary-border: rgba(45, 212, 191, 0.3);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.12);
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.1);
+      --ok-border: rgba(74, 222, 128, 0.3);
+      --bad: #fb7185;
+      --bad-bg: rgba(251, 113, 133, 0.1);
+      --bad-border: rgba(251, 113, 133, 0.3);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0f766e, #4338ca);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.04em;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.2;
+    }
+
+    .brand-text span.sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .ver-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meta-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .meta-tag { display: none; }
+    }
+
+    .theme-btn {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: all 0.15s;
+    }
+
+    .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Main Layout */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Segmented Tabs */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); background: var(--surface-subtle); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    }
+    [data-theme="dark"] .tab-btn.active {
+      color: #06201e;
+    }
+
+    .panel { display: none; animation: fadeIn 0.18s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Controls */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    input[type="range"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .num-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 6px;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    /* Key Hero Output */
+    .key-hero {
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--indigo-soft));
+      border: 1px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .key-hero-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .key-hero-value {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+      line-height: 1.2;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn-primary { color: #06201e; }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #ffffff; }
+    [data-theme="dark"] .btn-primary:hover { color: #06201e; }
+
+    /* Pipeline Stepper */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .pipeline { grid-template-columns: 1fr; }
+    }
+
+    .step-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-val {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+      min-height: 26px;
+    }
+
+    .step-val.mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      text-align: left;
+      color: var(--indigo);
+    }
+
+    /* Preset Chips */
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Compare Tab */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .mini-key {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      direction: ltr;
+      text-align: left;
+      letter-spacing: 0.06em;
+      min-height: 46px;
+    }
+
+    .verdict {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .verdict.match { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok); }
+    .verdict.nomatch { background: var(--bad-bg); border: 1px solid var(--bad-border); color: var(--bad); }
+    .verdict.neutral { background: var(--surface-subtle); border: 1px solid var(--border); color: var(--muted); }
+
+    .verdict-meta {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* Search Tab */
+    .search-toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+
+    .search-toolbar .input-wrap { flex: 1; min-width: 240px; }
+
+    .add-drawer {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .add-drawer.open { display: block; animation: fadeIn 0.15s ease; }
+
+    .add-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .results-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .result-item:hover {
+      border-color: var(--primary-border);
+      transform: translateX(-2px);
+    }
+
+    .result-name {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .result-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 7px;
+      direction: ltr;
+    }
+
+    .tag-key {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .tag-dist {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">APx</div>
+        <div class="brand-text">
+          <h1>ArPhonex <span class="ver-pill">v0.2</span></h1>
+          <span class="sub">خوارزمية المطابقة الصوتية للأسماء العربية</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="meta-tag">O(n) · Python = PG16 = JS</span>
+        <button id="theme-toggle" class="theme-btn" title="تبديل الوضع الليلي / النهاري">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="segmented" role="tablist">
+      <button class="tab-btn active" data-tab="encode">التشفير والمراحل</button>
+      <button class="tab-btn" data-tab="compare">مقارنة اسمين</button>
+      <button class="tab-btn" data-tab="search">البحث السريع (Two-Stage)</button>
+    </nav>
+
+    <!-- TAB 1: ENCODE & PIPELINE -->
+    <section id="tab-encode" class="panel active">
+      <div class="card">
+        <label class="field-label" for="single-input">أدخل أي اسم أو نص عربي لتجربة التشفير الصوتي:</label>
+        <div class="input-wrap">
+          <input id="single-input" type="text" value="ناصر عبد الرحمن الشافعي" placeholder="مثال: ناصر، إبراهيم، عبد الله، فؤاد..." />
+        </div>
+
+        <div class="presets">
+          <button class="chip" data-fill="ناصر">ناصر</button>
+          <button class="chip" data-fill="إبراهيم">إبراهيم</button>
+          <button class="chip" data-fill="عبد الله">عبد الله</button>
+          <button class="chip" data-fill="عبد الرحمن">عبد الرحمن</button>
+          <button class="chip" data-fill="مُحَمَّـــــدٌ">مُحَمَّـــــدٌ</button>
+          <button class="chip" data-fill="فؤاد وائل علاء">فؤاد وائل علاء</button>
+          <button class="chip" data-fill="أبو بكر الصديق">أبو بكر الصديق</button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group">
+            <span>أقصى طول للكلمة (max_length):</span>
+            <input id="max-len" type="range" min="1" max="16" value="8" />
+            <span id="max-len-val" class="num-badge">8</span>
+          </div>
+          <label class="control-group" style="cursor:pointer;">
+            <input id="per-word" type="checkbox" checked />
+            <span>تشفير كل كلمة على حدة (per_word)</span>
+          </label>
+        </div>
+
+        <div class="key-hero">
+          <div>
+            <div class="key-hero-label">المفتاح الصوتي الناتج (ASCII Key)</div>
+            <div id="single-key" class="key-hero-value">—</div>
+          </div>
+          <button id="copy-key" class="btn">نسخ المفتاح</button>
+        </div>
+
+        <div class="pipeline">
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">1</span>تنظيف وتوحيد الهمزات</div>
+            <div id="st-1" class="step-val">—</div>
+          </div>
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">2</span>دمج المركب + حذف ال</div>
+            <div id="st-2" class="step-val">—</div>
+          </div>
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">3</span>التحويل الصوتي</div>
+            <div id="st-3" class="step-val mono">—</div>
+          </div>
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">4</span>الضغط والاختصار</div>
+            <div id="st-4" class="step-val mono">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPARE -->
+    <section id="tab-compare" class="panel">
+      <div class="card">
+        <div class="compare-grid">
+          <div>
+            <label class="field-label" for="cmp-a">الاسم الأول (A)</label>
+            <input id="cmp-a" type="text" value="ناصر" />
+            <div id="cmp-key-a" class="mini-key">NSR</div>
+          </div>
+          <div>
+            <label class="field-label" for="cmp-b">الاسم الثاني (B)</label>
+            <input id="cmp-b" type="text" value="ناسر" />
+            <div id="cmp-key-b" class="mini-key">NSR</div>
+          </div>
+        </div>
+
+        <div id="cmp-verdict" class="verdict match">
+          <span>✓ تطابق صوتي (MATCH)</span>
+          <span class="verdict-meta">Levenshtein Distance: 1</span>
+        </div>
+
+        <div class="presets">
+          <button class="chip" data-cmp="ناصر|ناسر">ناصر / ناسر</button>
+          <button class="chip" data-cmp="إبراهيم|ابرهيم">إبراهيم / ابرهيم</button>
+          <button class="chip" data-cmp="عبد الله|عبدالله">عبد الله / عبدالله</button>
+          <button class="chip" data-cmp="فؤاد|فواد">فؤاد / فواد</button>
+          <button class="chip" data-cmp="إلهام|الهام">إلهام / الهام</button>
+          <button class="chip" data-cmp="منذر|منزر">منذر / منزر</button>
+          <button class="chip" data-cmp="حامد|خالد">حامد ≠ خالد</button>
+          <button class="chip" data-cmp="جمال|شمال">جمال ≠ شمال</button>
+          <button class="chip" data-cmp="عبد الرحمن|عبد الرحيم">عبد الرحمن ≠ عبد الرحيم</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TWO-STAGE SEARCH -->
+    <section id="tab-search" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">محاكاة البحث بمرحلتين (ArPhonex Blocking + Levenshtein Ranking)</h2>
+          <button id="toggle-add" class="btn">+ إضافة أسماء للداتابيز</button>
+        </div>
+
+        <div class="search-toolbar">
+          <div class="input-wrap">
+            <input id="search-input" type="text" value="ناصر" placeholder="ابحث بأخطاء إملائية أو بدون همزات أو بدون ال..." />
+          </div>
+        </div>
+
+        <div id="add-drawer" class="add-drawer">
+          <label class="field-label" for="new-names-input">أضف اسماً واحداً أو الصق عدة أسماء (كل اسم في سطر):</label>
+          <textarea id="new-names-input" rows="3" placeholder="مثال:&#10;ناصر الدين الألباني&#10;أحمد عبد الناصر&#10;مصطفى محمود"></textarea>
+          <div class="add-actions">
+            <span id="add-feedback" style="font-size:0.84rem; color:var(--ok); font-weight:600;"></span>
+            <div style="display:flex; gap:8px;">
+              <button id="reset-db" class="btn">استعادة الافتراضي</button>
+              <button id="add-names-btn" class="btn btn-primary">حفظ في قاعدة البيانات</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="presets">
+          <button class="chip" data-search="ناصر">ناصر</button>
+          <button class="chip" data-search="ناسر">ناسر (بخطأ إملائي)</button>
+          <button class="chip" data-search="ابرهيم شافعي">ابرهيم شافعي</button>
+          <button class="chip" data-search="عبدالله مصري">عبدالله مصري</button>
+          <button class="chip" data-search="فواد عبدالرحمن">فواد عبدالرحمن</button>
+          <button class="chip" data-search="الهام كاسم">الهام كاسم</button>
+          <button class="chip" data-search="وايل رمدان">وايل رمدان</button>
+          <button class="chip" data-search="ساره حسام">ساره حسام</button>
+        </div>
+
+        <div class="search-stats-bar">
+          <span id="search-key-info">مفتاح البحث: —</span>
+          <span id="search-stats">—</span>
+        </div>
+
+        <div id="search-results" class="results-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="arphonex.js"></script>
+  <script>
+    const { encode, explain, levenshtein } = window.ArPhonex;
+
+    // Theme toggle
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "🌙" : "☀️";
+    });
+
+    // Tabs switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // TAB 1: Single Encode & Pipeline
+    const singleInput = document.getElementById("single-input");
+    const maxLenInput = document.getElementById("max-len");
+    const maxLenVal = document.getElementById("max-len-val");
+    const perWordInput = document.getElementById("per-word");
+    const singleKeyEl = document.getElementById("single-key");
+    const st1 = document.getElementById("st-1");
+    const st2 = document.getElementById("st-2");
+    const st3 = document.getElementById("st-3");
+    const st4 = document.getElementById("st-4");
+
+    function updateSingle() {
+      const ml = Number(maxLenInput.value);
+      const pw = perWordInput.checked;
+      maxLenVal.textContent = ml;
+      const info = explain(singleInput.value, ml, pw);
+      singleKeyEl.textContent = info.stage4 || "—";
+      st1.textContent = info.stage1 || "—";
+      st2.textContent = info.stage2.length ? info.stage2.join(" · ") : "—";
+      st3.textContent = info.stage3.length ? info.stage3.join(" ") : "—";
+      st4.textContent = info.stage4 || "—";
+    }
+
+    singleInput.addEventListener("input", updateSingle);
+    maxLenInput.addEventListener("input", updateSingle);
+    perWordInput.addEventListener("change", updateSingle);
+
+    document.getElementById("copy-key").addEventListener("click", () => {
+      const val = singleKeyEl.textContent;
+      if (val && val !== "—") {
+        navigator.clipboard?.writeText(val);
+        const btn = document.getElementById("copy-key");
+        btn.textContent = "تم النسخ ✓";
+        setTimeout(() => (btn.textContent = "نسخ المفتاح"), 1300);
+      }
+    });
+
+    document.querySelectorAll("[data-fill]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        singleInput.value = chip.dataset.fill;
+        updateSingle();
+      });
+    });
+
+    // TAB 2: Compare A vs B
+    const cmpA = document.getElementById("cmp-a");
+    const cmpB = document.getElementById("cmp-b");
+    const cmpKeyA = document.getElementById("cmp-key-a");
+    const cmpKeyB = document.getElementById("cmp-key-b");
+    const cmpVerdict = document.getElementById("cmp-verdict");
+
+    function updateCompare() {
+      const a = cmpA.value;
+      const b = cmpB.value;
+      const ka = encode(a);
+      const kb = encode(b);
+      cmpKeyA.textContent = ka || "—";
+      cmpKeyB.textContent = kb || "—";
+
+      const dist = levenshtein(a.trim(), b.trim());
+      if (!ka && !kb) {
+        cmpVerdict.className = "verdict neutral";
+        cmpVerdict.innerHTML = "<span>أدخل اسمين للمقارنة</span>";
+      } else if (ka === kb) {
+        cmpVerdict.className = "verdict match";
+        cmpVerdict.innerHTML = `<span>✓ تطابق صوتي (MATCH)</span><span class="verdict-meta">Levenshtein Distance: ${dist}</span>`;
+      } else {
+        cmpVerdict.className = "verdict nomatch";
+        cmpVerdict.innerHTML = `<span>✕ لا يوجد تطابق (NO MATCH)</span><span class="verdict-meta">Levenshtein Distance: ${dist}</span>`;
+      }
+    }
+
+    cmpA.addEventListener("input", updateCompare);
+    cmpB.addEventListener("input", updateCompare);
+
+    document.querySelectorAll("[data-cmp]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const [a, b] = chip.dataset.cmp.split("|");
+        cmpA.value = a;
+        cmpB.value = b;
+        updateCompare();
+      });
+    });
+
+    // TAB 3: Rich Arabic Directory (120+ realistic names) + Add Custom Names
+    const DEFAULT_NAMES = [
+      "ناصر محمد السيد", "ناصر الدين الشافعي", "ناصر عبد الرحمن المصري", "نصر الله منصور",
+      "جمال عبد الناصر", "أحمد ناصر الحسيني", "كريم ناصر الدين", "مصطفى نصر العربي",
+      "إبراهيم الشافعي", "إبراهيم السيد الشافعي", "إبراهيم مصطفى المصري", "إبراهيم أحمد سليمان",
+      "عبد الله المصري", "عبد الله السيد منصور", "عبد الله محمد القحطاني", "عبد الله يوسف العتيبي",
+      "عبد الرحمن الحسيني", "عبد الرحمن خالد الشافعي", "عبد الرحيم الحسيني", "عبد الرحيم محمد علي",
+      "عبد العزيز فؤاد", "عبد الفتاح السيسي", "عبد الكريم عثمان", "عبد الغفار محمود",
+      "فؤاد عبد الرحمن", "فؤاد عبد الرحيم", "فؤاد منصور المصري", "فؤاد إسماعيل",
+      "مُحَمَّد السيد", "محمود السيد", "محمد أحمد العربي", "محمد حسام الدين",
+      "محمد طارق الدسوقي", "محمد مصطفى كامل", "محمد صلاح غالي", "محمد علي كلاي",
+      "أحمد شوقي", "أحمد زويل", "أحمد خالد توفيق", "أحمد حسام ميدو",
+      "إلهام قاسم يوسف", "إلهام شاهين", "إلياس قاسم الشافعي", "إسماعيل ياسين",
+      "وائل رمضان منصور", "وائل منذر رمضان", "وائل غنيم", "وائل الإبراشي",
+      "فاطمة الحسيني", "فاطمة الزهراء علي", "فاطمة محمود السيد", "خديجة إسماعيل",
+      "عائشة عبد الرحمن", "سارة حسام الدين", "سارة أحمد المصري", "مروة مصطفى الشافعي",
+      "نورهان طارق", "ياسمين عبد العزيز", "مريم فؤاد", "مرام فؤاد",
+      "سلمى خالد منصور", "دينا عبد الله", "رانيا يوسف", "هبة الله محمد",
+      "شيماء إبراهيم", "وفاء عامر", "علاء الدين مصطفى", "علاء مبارك",
+      "أبو بكر الصديق", "أم كلثوم إبراهيم", "ذو الفقار علي", "خالد عبد العزيز",
+      "خالد بن الوليد", "حامد عبد العزيز", "حامد الشافعي", "جمال الدين الشافعي",
+      "جمال الغيطاني", "شمال العربي", "طارق عثمان سليمان", "طارق شوقي",
+      "ثروت صلاح الدين", "ثروت عكاشة", "سعيد عبد الفتاح", "سيد عبد الفتاح",
+      "سيد درويش", "سيد مكاوي", "يوسف إدريس", "يوسف شاهين",
+      "يوسف وهبي", "رمضان صبحي", "قاسم أمين", "منذر رياحنة",
+      "ياسر جلال", "ياسر القحطاني", "عمر الشريف", "عمر المختار",
+      "عمرو دياب", "عمرو موسى", "حسام حسن", "حسام غالي",
+      "حسن شحاتة", "حسين فهمي", "غسان كنفاني", "كريم عبد العزيز",
+      "كريم محمود", "شريف منير", "شريف إكرامي", "ماجد الكدواني",
+      "ماجد المصري", "تامر حسني", "ثامر العلي", "باسم يوسف",
+      "وليد سليمان", "أشرف عبد الباقي", "مصطفى شعبان", "هاني شاكر",
+      "هاني رمزي", "معتز الدمرداش", "زياد الرحباني", "ظافر العابدين",
+      "ذكي رستم", "زكي نجيب محمود", "رائد منصور", "نائل الشافعي"
+    ];
+
+    function indexNames(list) {
+      return list.map((name) => {
+        const key = encode(name);
+        return { name, key, tokens: key ? key.split(" ") : [] };
+      });
+    }
+
+    let directory = indexNames(DEFAULT_NAMES);
+
+    const searchInput = document.getElementById("search-input");
+    const searchKeyInfo = document.getElementById("search-key-info");
+    const searchStats = document.getElementById("search-stats");
+    const searchResults = document.getElementById("search-results");
+    const addDrawer = document.getElementById("add-drawer");
+    const newNamesInput = document.getElementById("new-names-input");
+    const addFeedback = document.getElementById("add-feedback");
+
+    document.getElementById("toggle-add").addEventListener("click", () => {
+      addDrawer.classList.toggle("open");
+      if (addDrawer.classList.contains("open")) newNamesInput.focus();
+    });
+
+    document.getElementById("add-names-btn").addEventListener("click", () => {
+      const lines = newNamesInput.value
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (!lines.length) return;
+      const existing = new Set(directory.map((d) => d.name));
+      const added = lines.filter((n) => !existing.has(n));
+      if (added.length) {
+        directory = [...indexNames(added), ...directory];
+        addFeedback.textContent = `✓ تمت إضافة ${added.length} اسم بنجاح (الإجمالي: ${directory.length})`;
+      } else {
+        addFeedback.textContent = "الأسماء موجودة بالفعل.";
+      }
+      newNamesInput.value = "";
+      updateSearch();
+      setTimeout(() => (addFeedback.textContent = ""), 3000);
+    });
+
+    document.getElementById("reset-db").addEventListener("click", () => {
+      directory = indexNames(DEFAULT_NAMES);
+      addFeedback.textContent = `تمت الاستعادة (${directory.length} اسم)`;
+      updateSearch();
+      setTimeout(() => (addFeedback.textContent = ""), 2500);
+    });
+
+    function updateSearch() {
+      const q = searchInput.value.trim();
+      const t0 = performance.now();
+      const qKey = encode(q);
+      const qTokens = qKey ? qKey.split(" ") : [];
+
+      searchKeyInfo.innerHTML = `مفتاح البحث (ArPhonex): <strong style="color:var(--primary);font-family:var(--font-mono);direction:ltr;display:inline-block;">${qKey || "—"}</strong>`;
+
+      if (!qTokens.length) {
+        searchStats.textContent = `إجمالي السجلات: ${directory.length} اسم`;
+        searchResults.innerHTML = `<div class="empty-state">اكتب أي اسم في خانة البحث بالأعلى للتجربة.</div>`;
+        return;
+      }
+
+      // Stage 1: Blocking by phonetic tokens
+      const candidates = directory.filter((rec) =>
+        qTokens.every((qt) => rec.tokens.some((rt) => rt.startsWith(qt)))
+      );
+
+      // Stage 2: Re-ranking by Levenshtein distance
+      const ranked = candidates
+        .map((rec) => ({ ...rec, dist: levenshtein(q, rec.name) }))
+        .sort((a, b) => a.dist - b.dist);
+
+      const elapsedUs = ((performance.now() - t0) * 1000).toFixed(0);
+      searchStats.textContent = `النتائج: ${ranked.length} من ${directory.length} اسم (${elapsedUs} µs)`;
+
+      if (!ranked.length) {
+        searchResults.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة صوتياً للمفتاح <strong style="font-family:var(--font-mono);">${qKey}</strong> — يمكنك إضافته من زر "+ إضافة أسماء للداتابيز" بالأعلى.</div>`;
+        return;
+      }
+
+      searchResults.innerHTML = ranked
+        .map(
+          (r) => `
+          <div class="result-item">
+            <span class="result-name">${r.name}</span>
+            <div class="result-tags">
+              <span class="tag tag-key">${r.key}</span>
+              <span class="tag tag-dist">dist: ${r.dist}</span>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    searchInput.addEventListener("input", updateSearch);
+    document.querySelectorAll("[data-search]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        searchInput.value = chip.dataset.search;
+        updateSearch();
+      });
+    });
+
+    // Initial render
+    updateSingle();
+    updateCompare();
+    updateSearch();
+  </script>
+</body>
+</html>
