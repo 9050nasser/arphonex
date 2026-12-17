@@ -1,46 +1,17 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArPhonex — Arabic Phonetic Matching Playground</title>
   <title>ArPhonex v0.3 — Arabic Phonetic Workbench</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f8fb;
       /* Warm Swiss-Editorial Ink & Paper Palette — Zero AI gradients/neons */
       --bg: #faf8f5;
       --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --muted: #64748b;
-      --primary: #0f766e;
-      --primary-hover: #0d9488;
-      --primary-soft: #f0fdfa;
-      --primary-border: #99f6e4;
-      --indigo: #4338ca;
-      --indigo-soft: #eef2ff;
-      --ok: #15803d;
-      --ok-bg: #f0fdf4;
-      --ok-border: #bbf7d0;
-      --bad: #be123c;
-      --bad-bg: #fff1f2;
-      --bad-border: #fecdd3;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
-      --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
       --surface-alt: #f3efe8;
       --border: #e5dfd5;
       --border-strong: #cfc7ba;
@@ -48,11 +19,9 @@
       --ink-2: #524d46;
       --muted: #7c756c;
       --accent: #c4452b;
-      /* Terracotta vermilion */
       --accent-soft: #fbede9;
       --accent-ink: #9d321c;
       --ok: #236446;
-      /* Deep forest olive */
       --ok-soft: #eaf4ee;
       --ok-border: #bddbc8;
       --bad: #a62639;
@@ -60,32 +29,9 @@
       --bad-border: #f2c2ca;
       --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-      --radius: 16px;
     }
 
     [data-theme="dark"] {
-      --bg: #0c111b;
-      --surface: #131a27;
-      --surface-subtle: #1b2435;
-      --border: #243047;
-      --border-strong: #334361;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --muted: #94a3b8;
-      --primary: #2dd4bf;
-      --primary-hover: #5eead4;
-      --primary-soft: rgba(45, 212, 191, 0.1);
-      --primary-border: rgba(45, 212, 191, 0.3);
-      --indigo: #818cf8;
-      --indigo-soft: rgba(129, 140, 248, 0.12);
-      --ok: #4ade80;
-      --ok-bg: rgba(74, 222, 128, 0.1);
-      --ok-border: rgba(74, 222, 128, 0.3);
-      --bad: #fb7185;
-      --bad-bg: rgba(251, 113, 133, 0.1);
-      --bad-border: rgba(251, 113, 133, 0.3);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
       --bg: #141312;
       --surface: #1c1a18;
       --surface-alt: #25221f;
@@ -105,1493 +51,784 @@
       --bad-border: rgba(229, 107, 125, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: var(--font-sans);
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Top Nav */
-    .topbar {
+    .shell {
+      display: grid;
+      grid-template-columns: 276px 1fr;
+      min-height: 100vh;
+    }
 
-      /* Two-column editorial workbench shell */
-      .shell {
-        display: grid;
-        grid-template-columns: 276px 1fr;
-        min-height: 100vh;
-      }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+    }
 
-      @media (max-width: 900px) {
-        .shell {
-          grid-template-columns: 1fr;
-        }
-      }
+    .rail {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
 
-      /* Sidebar Rail */
+    @media (max-width: 900px) {
       .rail {
-        background: var(--surface);
-        border-left: 1px solid var(--border);
-        padding: 28px 22px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 28px;
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        background: color-mix(in srgb, var(--surface) 88%, transparent);
-        backdrop-filter: blur(12px);
+        position: static;
+        height: auto;
+        border-left: none;
         border-bottom: 1px solid var(--border);
-        height: 100vh;
-        overflow-y: auto;
+        padding: 18px;
       }
-
-      .topbar-inner {
-        max-width: 1020px;
-        margin: 0 auto;
-        padding: 14px 20px;
-
-        @media (max-width: 900px) {
-          .rail {
-            position: static;
-            height: auto;
-            border-left: none;
-            border-bottom: 1px solid var(--border);
-            padding: 18px 18px;
-          }
-        }
-
-        .wordmark {
-          display: flex;
-          align-items: center;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: 16px;
-          padding-bottom: 18px;
-          border-bottom: 2px solid var(--ink);
-        }
-
-        .brand {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-
-          .wordmark h1 {
-            margin: 0;
-            font-size: 1.45rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            font-family: var(--font-mono);
-          }
-
-          .logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            background: linear-gradient(135deg, #0f766e, #4338ca);
-            color: #fff;
-            display: grid;
-            place-items: center;
-
-            .wordmark .ver {
-              font-family: var(--font-mono);
-              font-weight: 700;
-              font-size: 0.95rem;
-              letter-spacing: -0.04em;
-              box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
-              font-size: 0.74rem;
-              font-weight: 600;
-              color: var(--accent);
-              background: var(--accent-soft);
-              padding: 2px 7px;
-              border-radius: 4px;
-            }
-
-            .brand-text h1 {
-              margin: 0;
-              font-size: 1.15rem;
-              font-weight: 700;
-
-              .tagline {
-                margin: 10px 0 0;
-                font-size: 0.84rem;
-                color: var(--muted);
-              }
-
-              .nav-list {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                line-height: 1.2;
-                flex-direction: column;
-                gap: 4px;
-                margin-top: 22px;
-              }
-
-              .brand-text span.sub {
-                font-size: 0.8rem;
-                color: var(--muted);
-                display: block;
-
-                @media (max-width: 900px) {
-                  .nav-list {
-                    flex-direction: row;
-                    flex-wrap: wrap;
-                    gap: 6px;
-                  }
-                }
-
-                .ver-pill {
-                  font-family: var(--font-mono);
-                  font-size: 0.7rem;
-
-                  .nav-item {
-                    width: 100%;
-                    background: transparent;
-                    border: 1px solid transparent;
-                    border-right: 3px solid transparent;
-                    color: var(--ink-2);
-                    padding: 10px 12px;
-                    border-radius: 6px;
-                    font-family: var(--font-sans);
-                    font-size: 0.92rem;
-                    font-weight: 600;
-                    padding: 2px 8px;
-                    border-radius: 999px;
-                    background: var(--primary-soft);
-                    color: var(--primary);
-                    border: 1px solid var(--primary-border);
-                  }
-
-                  .top-actions {
-                    cursor: pointer;
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    text-align: right;
-                    transition: background 0.14s, color 0.14s, border-color 0.14s;
-                  }
-
-                  .meta-tag {
-                    @media (max-width: 900px) {
-                      .nav-item {
-                        width: auto;
-                        border-right: 1px solid var(--border);
-                        border-color: var(--border);
-                      }
-                    }
-
-                    .nav-item .idx {
-                      font-family: var(--font-mono);
-                      font-size: 0.74rem;
-                      color: var(--muted);
-                      background: var(--surface-subtle);
-                      padding: 5px 10px;
-                      border-radius: 8px;
-                      border: 1px solid var(--border);
-                    }
-
-                    @media (max-width: 640px) {
-                      .meta-tag {
-                        display: none;
-                      }
-
-                      .nav-item:hover {
-                        background: var(--surface-alt);
-                        color: var(--ink);
-                      }
-
-                      .theme-btn {
-                        background: var(--surface-subtle);
-                        border: 1px solid var(--border);
-                        color: var(--text);
-                        width: 36px;
-                        height: 36px;
-                        border-radius: 10px;
-                        cursor: pointer;
-                        display: grid;
-                        place-items: center;
-                        font-size: 1rem;
-                        transition: all 0.15s;
-
-                        .nav-item.active {
-                          background: var(--surface-alt);
-                          color: var(--ink);
-                          border-right-color: var(--accent);
-                        }
-
-                        .theme-btn:hover {
-                          border-color: var(--primary);
-                          color: var(--primary);
-
-                          .nav-item.active .idx {
-                            color: var(--accent);
-                          }
-
-                          /* Compact Phonetic Reference in Sidebar */
-                          .ref-box {
-                            margin-top: 24px;
-                            padding-top: 18px;
-                            border-top: 1px solid var(--border);
-                          }
-
-                          /* Main Layout */
-                          .container {
-                            max-width: 1020px;
-                            margin: 0 auto;
-                            padding: 28px 20px 72px;
-
-                            @media (max-width: 900px) {
-                              .ref-box {
-                                display: none;
-                              }
-                            }
-
-                            /* Segmented Tabs */
-                            .segmented {
-                              display: inline-flex;
-                              background: var(--surface);
-                              border: 1px solid var(--border);
-                              padding: 5px;
-                              border-radius: 14px;
-                              gap: 4px;
-                              box-shadow: var(--shadow-sm);
-                              margin-bottom: 24px;
-                              flex-wrap: wrap;
-
-                              .ref-title {
-                                font-size: 0.76rem;
-                                font-weight: 700;
-                                text-transform: uppercase;
-                                letter-spacing: 0.04em;
-                                color: var(--muted);
-                                margin-bottom: 10px;
-                              }
-
-                              .tab-btn {
-                                background: transparent;
-                                border: none;
-                                color: var(--text-secondary);
-                                padding: 9px 18px;
-                                border-radius: 10px;
-                                font-family: var(--font-sans);
-                                font-size: 0.92rem;
-                                font-weight: 600;
-                                cursor: pointer;
-                                transition: all 0.16s ease;
-
-                                .ref-grid {
-                                  display: grid;
-                                  grid-template-columns: repeat(2, 1fr);
-                                  gap: 6px;
-                                  font-size: 0.78rem;
-                                }
-
-                                .tab-btn:hover {
-                                  color: var(--text);
-                                  background: var(--surface-subtle);
-
-                                  .ref-cell {
-                                    display: flex;
-                                    align-items: center;
-                                    justify-content: space-between;
-                                    padding: 4px 8px;
-                                    background: var(--surface-alt);
-                                    border-radius: 5px;
-                                    border: 1px solid var(--border);
-                                  }
-
-                                  .tab-btn.active {
-                                    background: var(--primary);
-                                    color: #ffffff;
-                                    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
-
-                                    .ref-cell code {
-                                      font-family: var(--font-mono);
-                                      font-weight: 700;
-                                      color: var(--accent);
-                                    }
-
-                                    [data-theme="dark"] .tab-btn.active {
-                                      color: #06201e;
-
-                                      .rail-footer {
-                                        padding-top: 16px;
-                                        border-top: 1px solid var(--border);
-                                        display: flex;
-                                        align-items: center;
-                                        justify-content: space-between;
-                                        gap: 8px;
-                                        font-size: 0.8rem;
-                                        color: var(--muted);
-                                      }
-
-                                      .panel {
-                                        display: none;
-                                        animation: fadeIn 0.18s ease;
-
-                                        .rail-links {
-                                          display: flex;
-                                          gap: 10px;
-                                          font-family: var(--font-mono);
-                                          font-size: 0.75rem;
-                                        }
-
-                                        .panel.active {
-                                          display: block;
-
-                                          .rail-links a {
-                                            color: var(--ink-2);
-                                            text-decoration: none;
-                                            border-bottom: 1px solid transparent;
-                                          }
-
-                                          .rail-links a:hover {
-                                            color: var(--accent);
-                                            border-bottom-color: var(--accent);
-                                          }
-
-                                          @keyframes fadeIn {
-                                            from {
-                                              opacity: 0;
-                                              transform: translateY(4px);
-                                            }
-
-                                            .mode-btn {
-                                              background: var(--surface-alt);
-                                              border: 1px solid var(--border);
-                                              color: var(--ink);
-                                              padding: 5px 10px;
-                                              border-radius: 6px;
-                                              font-family: var(--font-sans);
-                                              font-size: 0.78rem;
-                                              font-weight: 600;
-                                              cursor: pointer;
-                                            }
-
-                                            .mode-btn:hover {
-                                              border-color: var(--ink);
-                                            }
-
-                                            to {
-                                              opacity: 1;
-                                              transform: translateY(0);
-                                            }
-
-                                            /* Main Workspace Canvas */
-                                            .workspace {
-                                              padding: 36px 40px 72px;
-                                              max-width: 960px;
-                                              width: 100%;
-                                            }
-
-                                            /* Cards */
-                                            .card {
-                                              background: var(--surface);
-                                              border: 1px solid var(--border);
-                                              border-radius: var(--radius);
-                                              padding: 24px;
-                                              box-shadow: var(--shadow-md);
-                                              margin-bottom: 20px;
-
-                                              @media (max-width: 720px) {
-                                                .workspace {
-                                                  padding: 22px 16px 56px;
-                                                }
-                                              }
-
-                                              .card-header {
-                                                .panel {
-                                                  display: none;
-                                                }
-
-                                                .panel.active {
-                                                  display: block;
-                                                  animation: rise 0.16s ease;
-                                                }
-
-                                                @keyframes rise {
-                                                  from {
-                                                    opacity: 0;
-                                                    transform: translateY(4px);
-                                                  }
-
-                                                  to {
-                                                    opacity: 1;
-                                                    transform: translateY(0);
-                                                  }
-                                                }
-
-                                                .section-head {
-                                                  margin-bottom: 24px;
-                                                  padding-bottom: 16px;
-                                                  border-bottom: 1px solid var(--border);
-                                                  display: flex;
-                                                  align-items: center;
-                                                  align-items: flex-end;
-                                                  justify-content: space-between;
-                                                  gap: 12px;
-                                                  margin-bottom: 14px;
-                                                  flex-wrap: wrap;
-                                                }
-
-                                                .card-title {
-                                                  .section-head h2 {
-                                                    margin: 0;
-                                                    font-size: 1rem;
-                                                    font-size: 1.5rem;
-                                                    font-weight: 700;
-                                                    color: var(--text);
-                                                    letter-spacing: -0.02em;
-                                                  }
-
-                                                  .section-head p {
-                                                    margin: 4px 0 0;
-                                                    font-size: 0.9rem;
-                                                    color: var(--muted);
-                                                  }
-
-                                                  /* Editorial Input Surface */
-                                                  .surface {
-                                                    background: var(--surface);
-                                                    border: 1px solid var(--border);
-                                                    border-radius: 10px;
-                                                    padding: 22px;
-                                                    margin-bottom: 20px;
-                                                  }
-
-                                                  .field-label {
-                                                    display: block;
-                                                    font-size: 0.86rem;
-                                                    font-weight: 600;
-                                                    color: var(--text-secondary);
-                                                    font-size: 0.82rem;
-                                                    font-weight: 700;
-                                                    color: var(--muted);
-                                                    margin-bottom: 8px;
-                                                  }
-
-                                                  .input-wrap {
-                                                    position: relative;
-                                                    display: flex;
-                                                    align-items: center;
-                                                  }
-
-                                                  input[type="text"],
-                                                  textarea {
-
-                                                    input[type="text"],
-                                                    textarea {
-                                                      width: 100%;
-                                                      background: var(--surface-subtle);
-                                                      border: 1.5px solid var(--border);
-                                                      color: var(--text);
-                                                      padding: 13px 16px;
-                                                      border-radius: 12px;
-                                                      font-size: 1.08rem;
-                                                      background: var(--bg);
-                                                      border: 1.5px solid var(--border-strong);
-                                                      color: var(--ink);
-                                                      padding: 13px 15px;
-                                                      border-radius: 8px;
-                                                      font-family: var(--font-sans);
-                                                      font-size: 1.15rem;
-                                                      font-weight: 500;
-                                                      outline: none;
-                                                      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
-                                                      transition: border-color 0.15s, background 0.15s;
-                                                    }
-
-                                                    input[type="text"]:focus,
-                                                    textarea:focus {
-
-                                                      input[type="text"]:focus,
-                                                      textarea:focus {
-                                                        border-color: var(--ink);
-                                                        background: var(--surface);
-                                                        border-color: var(--primary);
-                                                        box-shadow: 0 0 0 3px var(--primary-soft);
-                                                      }
-
-                                                      /* Controls */
-                                                      .controls-bar {
-                                                        .chip-row {
-                                                          display: flex;
-                                                          flex-wrap: wrap;
-                                                          align-items: center;
-                                                          justify-content: space-between;
-                                                          gap: 16px;
-                                                          margin-top: 16px;
-                                                          padding-top: 16px;
-                                                          border-top: 1px dashed var(--border);
-                                                          gap: 6px;
-                                                          margin-top: 12px;
-                                                        }
-
-                                                        .control-group {
-                                                          .chip {
-                                                            background: transparent;
-                                                            border: 1px solid var(--border-strong);
-                                                            color: var(--ink-2);
-                                                            padding: 4px 11px;
-                                                            border-radius: 5px;
-                                                            font-family: var(--font-sans);
-                                                            font-size: 0.82rem;
-                                                            font-weight: 500;
-                                                            cursor: pointer;
-                                                            transition: all 0.12s;
-                                                          }
-
-                                                          .chip:hover {
-                                                            background: var(--ink);
-                                                            border-color: var(--ink);
-                                                            color: var(--bg);
-                                                          }
-
-                                                          .controls-strip {
-                                                            display: flex;
-                                                            flex-wrap: wrap;
-                                                            gap: 20px;
-                                                            align-items: center;
-                                                            gap: 12px;
-                                                            font-size: 0.88rem;
-                                                            color: var(--text-secondary);
-                                                            margin-top: 18px;
-                                                            padding-top: 16px;
-                                                            border-top: 1px solid var(--border);
-                                                            font-size: 0.86rem;
-                                                            color: var(--ink-2);
-                                                          }
-
-                                                          input[type="range"] {
-                                                            accent-color: var(--primary);
-
-                                                            .ctrl {
-                                                              display: inline-flex;
-                                                              align-items: center;
-                                                              gap: 8px;
-                                                              cursor: pointer;
-                                                            }
-
-                                                            .num-badge {
-                                                              input[type="range"] {
-                                                                accent-color: var(--accent);
-                                                                cursor: pointer;
-                                                              }
-
-                                                              input[type="checkbox"] {
-                                                                accent-color: var(--accent);
-                                                                width: 15px;
-                                                                height: 15px;
-                                                                cursor: pointer;
-                                                              }
-
-                                                              .mono-num {
-                                                                font-family: var(--font-mono);
-                                                                font-weight: 700;
-                                                                font-size: 0.85rem;
-                                                                background: var(--primary-soft);
-                                                                color: var(--primary);
-                                                                padding: 2px 9px;
-                                                                border-radius: 6px;
-                                                                min-width: 28px;
-                                                                text-align: center;
-                                                                color: var(--accent);
-                                                                min-width: 22px;
-                                                              }
-
-                                                              /* Key Hero Output */
-                                                              .key-hero {
-                                                                margin-top: 20px;
-
-                                                                /* Tactile Character Tile Key Display */
-                                                                .key-stage {
-                                                                  background: var(--surface-alt);
-                                                                  border: 1px solid var(--border);
-                                                                  border-radius: 10px;
-                                                                  padding: 20px 22px;
-                                                                  border-radius: 14px;
-                                                                  background: linear-gradient(135deg, var(--primary-soft), var(--indigo-soft));
-                                                                  border: 1px solid var(--primary-border);
-                                                                  display: flex;
-                                                                  align-items: center;
-                                                                  justify-content: space-between;
-                                                                  gap: 16px;
-                                                                  flex-wrap: wrap;
-                                                                  margin-bottom: 20px;
-                                                                }
-
-                                                                .key-hero-label {
-                                                                  font-size: 0.78rem;
-                                                                  font-weight: 600;
-                                                                  color: var(--muted);
-                                                                  margin-bottom: 4px;
-
-                                                                  .key-tiles {
-                                                                    display: flex;
-                                                                    flex-wrap: wrap;
-                                                                    gap: 6px;
-                                                                    direction: ltr;
-                                                                    align-items: center;
-                                                                  }
-
-                                                                  .key-hero-value {
-                                                                    .tile {
-                                                                      font-family: var(--font-mono);
-                                                                      font-size: 2rem;
-                                                                      font-size: 1.55rem;
-                                                                      font-weight: 700;
-                                                                      color: var(--primary);
-                                                                      letter-spacing: 0.08em;
-                                                                      direction: ltr;
-                                                                      text-align: left;
-                                                                      word-break: break-all;
-                                                                      line-height: 1.2;
-                                                                      min-width: 38px;
-                                                                      height: 46px;
-                                                                      padding: 0 8px;
-                                                                      display: grid;
-                                                                      place-items: center;
-                                                                      background: var(--surface);
-                                                                      border: 1px solid var(--border-strong);
-                                                                      border-bottom: 3px solid var(--accent);
-                                                                      border-radius: 6px;
-                                                                      color: var(--ink);
-                                                                    }
-
-                                                                    .tile-gap {
-                                                                      width: 14px;
-                                                                    }
-
-                                                                    .btn {
-                                                                      background: var(--surface);
-                                                                      color: var(--text);
-                                                                      border: 1px solid var(--border-strong);
-                                                                      padding: 9px 16px;
-                                                                      border-radius: 10px;
-                                                                      color: var(--ink);
-                                                                      padding: 8px 15px;
-                                                                      border-radius: 7px;
-                                                                      font-family: var(--font-sans);
-                                                                      font-size: 0.88rem;
-                                                                      font-size: 0.85rem;
-                                                                      font-weight: 600;
-                                                                      cursor: pointer;
-                                                                      transition: all 0.15s;
-                                                                      display: inline-flex;
-                                                                      align-items: center;
-                                                                      gap: 6px;
-                                                                      transition: all 0.14s;
-                                                                    }
-
-                                                                    .btn:hover {
-                                                                      border-color: var(--primary);
-                                                                      color: var(--primary);
-                                                                    }
-
-                                                                    .btn:hover {
-                                                                      background: var(--ink);
-                                                                      color: var(--bg);
-                                                                      border-color: var(--ink);
-                                                                    }
-
-                                                                    .btn-primary {
-                                                                      background: var(--primary);
-                                                                      border-color: var(--primary);
-                                                                      color: #ffffff;
-
-                                                                      .btn-accent {
-                                                                        background: var(--accent);
-                                                                        border-color: var(--accent);
-                                                                        color: #fff;
-                                                                      }
-
-                                                                      .btn-accent:hover {
-                                                                        background: var(--accent-ink);
-                                                                        border-color: var(--accent-ink);
-                                                                        color: #fff;
-                                                                      }
-
-                                                                      [data-theme="dark"] .btn-primary {
-                                                                        color: #06201e;
-
-                                                                        /* Ledger-style 4-Stage Pipeline */
-                                                                        .ledger {
-                                                                          border: 1px solid var(--border);
-                                                                          border-radius: 10px;
-                                                                          background: var(--surface);
-                                                                          overflow: hidden;
-                                                                        }
-
-                                                                        .btn-primary:hover {
-                                                                          background: var(--primary-hover);
-                                                                          border-color: var(--primary-hover);
-                                                                          color: #ffffff;
-                                                                        }
-
-                                                                        [data-theme="dark"] .btn-primary:hover {
-                                                                          color: #06201e;
-                                                                        }
-
-                                                                        /* Pipeline Stepper */
-                                                                        .pipeline {
-                                                                          .ledger-row {
-                                                                            display: grid;
-                                                                            grid-template-columns: repeat(4, 1fr);
-                                                                            gap: 12px;
-                                                                            margin-top: 20px;
-                                                                            grid-template-columns: 185px 1fr;
-                                                                            border-bottom: 1px solid var(--border);
-                                                                          }
-
-                                                                          .ledger-row:last-child {
-                                                                            border-bottom: none;
-                                                                          }
-
-                                                                          @media (max-width: 780px) {
-                                                                            .pipeline {
-                                                                              grid-template-columns: repeat(2, 1fr);
-                                                                            }
-
-                                                                            @media (max-width: 600px) {
-                                                                              .ledger-row {
-                                                                                grid-template-columns: 1fr;
-                                                                              }
-                                                                            }
-
-                                                                            @media (max-width: 480px) {
-                                                                              .pipeline {
-                                                                                grid-template-columns: 1fr;
-                                                                              }
-                                                                            }
-
-                                                                            .step-card {
-                                                                              background: var(--surface-subtle);
-                                                                              border: 1px solid var(--border);
-                                                                              border-radius: 12px;
-                                                                              padding: 14px;
-
-                                                                              .ledger-label {
-                                                                                background: var(--surface-alt);
-                                                                                padding: 13px 16px;
-                                                                                font-size: 0.82rem;
-                                                                                font-weight: 700;
-                                                                                color: var(--ink-2);
-                                                                                display: flex;
-                                                                                flex-direction: column;
-                                                                                gap: 8px;
-                                                                              }
-
-                                                                              .step-head {
-                                                                                display: flex;
-                                                                                align-items: center;
-                                                                                gap: 8px;
-                                                                                font-size: 0.8rem;
-                                                                                font-weight: 600;
-                                                                                color: var(--muted);
-                                                                                border-left: 1px solid var(--border);
-                                                                              }
-
-                                                                              .step-num {
-                                                                                width: 22px;
-                                                                                height: 22px;
-                                                                                border-radius: 999px;
-                                                                                background: var(--surface);
-                                                                                border: 1px solid var(--border-strong);
-                                                                                color: var(--text);
-
-                                                                                .ledger-label .n {
-                                                                                  font-family: var(--font-mono);
-                                                                                  font-size: 0.72rem;
-                                                                                  font-weight: 700;
-                                                                                  display: grid;
-                                                                                  place-items: center;
-                                                                                  flex-shrink: 0;
-                                                                                  color: var(--accent);
-                                                                                  font-size: 0.78rem;
-                                                                                }
-
-                                                                                .step-val {
-                                                                                  .ledger-val {
-                                                                                    padding: 13px 18px;
-                                                                                    font-size: 1rem;
-                                                                                    font-weight: 600;
-                                                                                    color: var(--text);
-                                                                                    color: var(--ink);
-                                                                                    word-break: break-word;
-                                                                                    min-height: 26px;
-                                                                                  }
-
-                                                                                  .step-val.mono {
-                                                                                    .ledger-val.mono {
-                                                                                      font-family: var(--font-mono);
-                                                                                      direction: ltr;
-                                                                                      text-align: left;
-                                                                                      color: var(--indigo);
-                                                                                      letter-spacing: 0.06em;
-                                                                                    }
-
-                                                                                    /* Preset Chips */
-                                                                                    .presets {
-                                                                                      display: flex;
-                                                                                      flex-wrap: wrap;
-                                                                                      gap: 8px;
-                                                                                      margin-top: 14px;
-                                                                                    }
-
-                                                                                    .chip {
-                                                                                      background: var(--surface-subtle);
-                                                                                      border: 1px solid var(--border);
-                                                                                      color: var(--text-secondary);
-                                                                                      padding: 5px 12px;
-                                                                                      border-radius: 999px;
-                                                                                      font-family: var(--font-sans);
-                                                                                      font-size: 0.82rem;
-                                                                                      font-weight: 500;
-                                                                                      cursor: pointer;
-                                                                                      transition: all 0.15s;
-                                                                                    }
-
-                                                                                    .chip:hover {
-                                                                                      background: var(--primary-soft);
-                                                                                      border-color: var(--primary-border);
-                                                                                      color: var(--primary);
-                                                                                    }
-
-                                                                                    /* Compare Tab */
-                                                                                    .compare-grid {
-                                                                                      display: grid;
-                                                                                      grid-template-columns: 1fr 1fr;
-                                                                                      gap: 18px;
-                                                                                      gap: 16px;
-                                                                                    }
-
-                                                                                    @media (max-width: 680px) {
-                                                                                      .compare-grid {
-                                                                                        grid-template-columns: 1fr;
-                                                                                      }
-
-                                                                                      @media (max-width: 640px) {
-                                                                                        .compare-grid {
-                                                                                          grid-template-columns: 1fr;
-                                                                                        }
-                                                                                      }
-
-                                                                                      .mini-key {
-                                                                                        .cmp-key {
-                                                                                          margin-top: 10px;
-                                                                                          padding: 10px 14px;
-                                                                                          border-radius: 10px;
-                                                                                          background: var(--surface-subtle);
-                                                                                          border: 1px solid var(--border);
-                                                                                          font-family: var(--font-mono);
-                                                                                          font-size: 1.25rem;
-                                                                                          font-size: 1.2rem;
-                                                                                          font-weight: 700;
-                                                                                          color: var(--primary);
-                                                                                          padding: 9px 12px;
-                                                                                          background: var(--surface-alt);
-                                                                                          border: 1px solid var(--border);
-                                                                                          border-radius: 6px;
-                                                                                          direction: ltr;
-                                                                                          text-align: left;
-                                                                                          letter-spacing: 0.06em;
-                                                                                          min-height: 46px;
-                                                                                          letter-spacing: 0.08em;
-                                                                                          color: var(--ink);
-                                                                                          min-height: 44px;
-                                                                                        }
-
-                                                                                        .verdict {
-                                                                                          margin-top: 20px;
-
-                                                                                          .verdict-box {
-                                                                                            margin-top: 18px;
-                                                                                            padding: 16px 20px;
-                                                                                            border-radius: 12px;
-                                                                                            border-radius: 8px;
-                                                                                            display: flex;
-                                                                                            align-items: center;
-                                                                                            justify-content: space-between;
-                                                                                            flex-wrap: wrap;
-                                                                                            gap: 12px;
-                                                                                            font-weight: 700;
-                                                                                            font-size: 1.02rem;
-                                                                                          }
-
-                                                                                          .verdict.match {
-                                                                                            background: var(--ok-bg);
-                                                                                            border: 1px solid var(--ok-border);
-                                                                                            color: var(--ok);
-                                                                                          }
-
-                                                                                          .verdict-box.match {
-                                                                                            background: var(--ok-soft);
-                                                                                            border: 1px solid var(--ok-border);
-                                                                                            color: var(--ok);
-                                                                                          }
-
-                                                                                          .verdict-box.nomatch {
-                                                                                            background: var(--bad-soft);
-                                                                                            border: 1px solid var(--bad-border);
-                                                                                            color: var(--bad);
-                                                                                          }
-
-                                                                                          .verdict-box.neutral {
-                                                                                            background: var(--surface-alt);
-                                                                                            border: 1px solid var(--border);
-                                                                                            color: var(--muted);
-                                                                                          }
-
-                                                                                          .verdict.nomatch {
-                                                                                            background: var(--bad-bg);
-                                                                                            border: 1px solid var(--bad-border);
-                                                                                            color: var(--bad);
-                                                                                          }
-
-                                                                                          .verdict.neutral {
-                                                                                            background: var(--surface-subtle);
-                                                                                            border: 1px solid var(--border);
-                                                                                            color: var(--muted);
-                                                                                          }
-
-                                                                                          .verdict-meta {
-                                                                                            .verdict-metrics {
-                                                                                              display: flex;
-                                                                                              gap: 14px;
-                                                                                              font-family: var(--font-mono);
-                                                                                              font-size: 0.84rem;
-                                                                                              font-weight: 600;
-                                                                                              opacity: 0.9;
-                                                                                              font-size: 0.85rem;
-                                                                                            }
-
-                                                                                            /* Search Tab */
-                                                                                            .search-toolbar {
-                                                                                              display: flex;
-                                                                                              gap: 10px;
-                                                                                              align-items: stretch;
-                                                                                              flex-wrap: wrap;
-                                                                                            }
-
-                                                                                            .search-toolbar .input-wrap {
-                                                                                              flex: 1;
-                                                                                              min-width: 240px;
-                                                                                            }
-
-                                                                                            .add-drawer {
-                                                                                              margin-top: 14px;
-                                                                                              padding: 16px;
-                                                                                              border-radius: 12px;
-                                                                                              background: var(--surface-subtle);
-                                                                                              background: var(--surface-alt);
-                                                                                              border: 1px solid var(--border);
-                                                                                              border-radius: 8px;
-                                                                                              display: none;
-                                                                                            }
-
-                                                                                            .add-drawer.open {
-                                                                                              display: block;
-                                                                                            }
-
-                                                                                            .add-drawer.open {
-                                                                                              display: block;
-                                                                                              animation: fadeIn 0.15s ease;
-                                                                                            }
-
-                                                                                            .add-actions {
-                                                                                              .stats-strip {
-                                                                                                display: flex;
-                                                                                                justify-content: space-between;
-                                                                                                align-items: center;
-                                                                                                gap: 10px;
-                                                                                                margin-top: 10px;
-                                                                                                flex-wrap: wrap;
-                                                                                              }
-
-                                                                                              .search-stats-bar {
-                                                                                                display: flex;
-                                                                                                align-items: center;
-                                                                                                justify-content: space-between;
-                                                                                                flex-wrap: wrap;
-                                                                                                gap: 10px;
-                                                                                                margin-top: 18px;
-                                                                                                padding: 10px 14px;
-                                                                                                border-radius: 10px;
-                                                                                                background: var(--surface-subtle);
-                                                                                                font-size: 0.85rem;
-                                                                                                color: var(--text-secondary);
-                                                                                                margin: 18px 0 12px;
-                                                                                                font-size: 0.84rem;
-                                                                                                color: var(--muted);
-                                                                                              }
-
-                                                                                              .results-list {
-                                                                                                margin-top: 14px;
-                                                                                                display: flex;
-                                                                                                flex-direction: column;
-                                                                                                gap: 8px;
-                                                                                              }
-
-                                                                                              .result-item {
-                                                                                                display: flex;
-                                                                                                align-items: center;
-                                                                                                justify-content: space-between;
-                                                                                                gap: 12px;
-                                                                                                padding: 12px 16px;
-                                                                                                border-radius: 12px;
-
-                                                                                                .results-table {
-                                                                                                  width: 100%;
-                                                                                                  border-collapse: collapse;
-                                                                                                  background: var(--surface);
-                                                                                                  border: 1px solid var(--border);
-                                                                                                  transition: border-color 0.15s, transform 0.12s;
-                                                                                                  border-radius: 10px;
-                                                                                                  overflow: hidden;
-                                                                                                }
-
-                                                                                                .result-item:hover {
-                                                                                                  border-color: var(--primary-border);
-                                                                                                  transform: translateX(-2px);
-
-                                                                                                  .results-table th {
-                                                                                                    text-align: right;
-                                                                                                    font-size: 0.76rem;
-                                                                                                    font-weight: 700;
-                                                                                                    color: var(--muted);
-                                                                                                    background: var(--surface-alt);
-                                                                                                    padding: 10px 14px;
-                                                                                                    border-bottom: 1px solid var(--border);
-                                                                                                  }
-
-                                                                                                  .result-name {
-                                                                                                    font-size: 1.02rem;
-                                                                                                    font-weight: 600;
-                                                                                                    color: var(--text);
-
-                                                                                                    .results-table td {
-                                                                                                      padding: 11px 14px;
-                                                                                                      border-bottom: 1px solid var(--border);
-                                                                                                      font-size: 0.96rem;
-                                                                                                    }
-
-                                                                                                    .result-tags {
-                                                                                                      display: flex;
-                                                                                                      align-items: center;
-                                                                                                      gap: 8px;
-                                                                                                      flex-wrap: wrap;
-                                                                                                    }
-
-                                                                                                    .results-table tr:last-child td {
-                                                                                                      border-bottom: none;
-                                                                                                    }
-
-                                                                                                    .results-table tbody tr:hover {
-                                                                                                      background: var(--surface-alt);
-                                                                                                    }
-
-                                                                                                    .tag {
-                                                                                                      .cell-name {
-                                                                                                        font-weight: 600;
-                                                                                                        color: var(--ink);
-                                                                                                      }
-
-                                                                                                      .cell-key {
-                                                                                                        font-family: var(--font-mono);
-                                                                                                        font-size: 0.78rem;
-                                                                                                        font-size: 0.82rem;
-                                                                                                        font-weight: 600;
-                                                                                                        padding: 3px 9px;
-                                                                                                        border-radius: 7px;
-                                                                                                        color: var(--accent-ink);
-                                                                                                        background: var(--accent-soft);
-                                                                                                        padding: 2px 8px;
-                                                                                                        border-radius: 4px;
-                                                                                                        direction: ltr;
-                                                                                                        display: inline-block;
-                                                                                                      }
-
-                                                                                                      .tag-key {
-                                                                                                        background: var(--indigo-soft);
-                                                                                                        color: var(--indigo);
-                                                                                                      }
-
-                                                                                                      .tag-dist {
-                                                                                                        background: var(--ok-bg);
-
-                                                                                                        .cell-dist {
-                                                                                                          font-family: var(--font-mono);
-                                                                                                          font-size: 0.82rem;
-                                                                                                          color: var(--ok);
-                                                                                                          border: 1px solid var(--ok-border);
-                                                                                                          font-weight: 600;
-                                                                                                        }
-
-                                                                                                        .empty-state {
-                                                                                                          .empty-box {
-                                                                                                            padding: 32px 16px;
-                                                                                                            text-align: center;
-                                                                                                            padding: 32px 16px;
-                                                                                                            color: var(--muted);
-                                                                                                            border: 1px dashed var(--border-strong);
-                                                                                                            border-radius: 12px;
-                                                                                                            border-radius: 8px;
-                                                                                                            background: var(--surface);
-                                                                                                          }
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .wordmark h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-family: var(--font-mono);
+    }
+
+    .wordmark .ver {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .tagline {
+      margin: 10px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+    }
+
+    .nav-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-right: 3px solid transparent;
+      color: var(--ink-2);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: right;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+
+    @media (max-width: 900px) {
+      .nav-item {
+        width: auto;
+        border: 1px solid var(--border);
+      }
+    }
+
+    .nav-item .idx {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .nav-item:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-right-color: var(--accent);
+    }
+
+    .nav-item.active .idx { color: var(--accent); }
+
+    .ref-box {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .ref-box { display: none; }
+    }
+
+    .ref-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+
+    .ref-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: var(--surface-alt);
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .ref-cell code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .rail-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .rail-links {
+      display: flex;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .rail-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .rail-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .mode-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn:hover { border-color: var(--ink); }
+
+    .workspace {
+      padding: 36px 40px 72px;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    @media (max-width: 720px) {
+      .workspace { padding: 22px 16px 56px; }
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: rise 0.16s ease; }
+    @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-head {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .surface {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      color: var(--ink);
+      padding: 13px 15px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-2);
+      padding: 4px 11px;
+      border-radius: 5px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .chip:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .controls-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--ink-2);
+    }
+
+    .ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+    input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 22px;
+    }
+
+    .key-stage {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .key-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      direction: ltr;
+      align-items: center;
+    }
+
+    .tile {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      min-width: 38px;
+      height: 46px;
+      padding: 0 8px;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-bottom: 3px solid var(--accent);
+      border-radius: 6px;
+      color: var(--ink);
+    }
+
+    .tile-gap { width: 14px; }
+
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 7px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+
+    .ledger {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .ledger-row:last-child { border-bottom: none; }
+
+    @media (max-width: 600px) {
+      .ledger-row { grid-template-columns: 1fr; }
+    }
+
+    .ledger-label {
+      background: var(--surface-alt);
+      padding: 13px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 1px solid var(--border);
+    }
+
+    .ledger-label .n {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
+
+    .ledger-val {
+      padding: 13px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .ledger-val.mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      text-align: left;
+      letter-spacing: 0.06em;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .cmp-key {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      direction: ltr;
+      text-align: left;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      min-height: 44px;
+    }
+
+    .verdict-box {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .verdict-box.match { background: var(--ok-soft); border: 1px solid var(--ok-border); color: var(--ok); }
+    .verdict-box.nomatch { background: var(--bad-soft); border: 1px solid var(--bad-border); color: var(--bad); }
+    .verdict-box.neutral { background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted); }
+
+    .verdict-metrics {
+      display: flex;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .add-drawer {
+      margin-top: 14px;
+      padding: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: none;
+    }
+    .add-drawer.open { display: block; }
+
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .results-table th {
+      text-align: right;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .results-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.96rem;
+    }
+
+    .results-table tr:last-child td { border-bottom: none; }
+    .results-table tbody tr:hover { background: var(--surface-alt); }
+
+    .cell-name { font-weight: 600; color: var(--ink); }
+    .cell-key {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      direction: ltr;
+      display: inline-block;
+    }
+    .cell-dist {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .empty-box {
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+    }
   </style>
 </head>
-
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="logo">APx</div>
-        <div class="brand-text">
-          <h1>ArPhonex <span class="ver-pill">v0.3</span></h1>
-          <span class="sub">خوارزمية المطابقة الصوتية للأسماء العربية</span>
-          <div class="shell">
-            <!-- SIDEBAR RAIL -->
-            <aside class="rail">
-              <div>
-                <div class="wordmark">
-                  <h1>ArPhonex</h1>
-                  <span class="ver">v0.3.0</span>
-                </div>
-              </div>
-              <div class="top-actions">
-                <span class="meta-tag">O(n) · 52K Names · Cross-Script · Py/PG/JS/PHP/Go/C#</span>
-                <button id="theme-toggle" class="theme-btn" title="تبديل الوضع الليلي / النهاري">🌙</button>
-              </div>
+  <div class="shell">
+    <aside class="rail">
+      <div>
+        <div class="wordmark">
+          <h1>ArPhonex</h1>
+          <span class="ver">v0.3.0</span>
+        </div>
+        <p class="tagline">مختبر المطابقة الصوتية للأسماء العربية والعابرة للغات (Cross-Script) بتعقيد O(n).</p>
+
+        <nav class="nav-list" role="tablist">
+          <button class="nav-item active" data-tab="encode"><span class="idx">01</span> التشفير والمراحل</button>
+          <button class="nav-item" data-tab="compare"><span class="idx">02</span> مقارنة اسمين</button>
+          <button class="nav-item" data-tab="search"><span class="idx">03</span> البحث في 52K اسم</button>
+        </nav>
+
+        <div class="ref-box">
+          <div class="ref-title">مرجع المجموعات الصوتية</div>
+          <div class="ref-grid">
+            <div class="ref-cell"><span>ا ع ء</span><code>A</code></div>
+            <div class="ref-cell"><span>ت ط</span><code>T</code></div>
+            <div class="ref-cell"><span>س ص ث</span><code>S</code></div>
+            <div class="ref-cell"><span>ج</span><code>J</code></div>
+            <div class="ref-cell"><span>ش</span><code>X</code></div>
+            <div class="ref-cell"><span>ح ه ة</span><code>H</code></div>
+            <div class="ref-cell"><span>خ غ</span><code>G</code></div>
+            <div class="ref-cell"><span>د ض</span><code>D</code></div>
+            <div class="ref-cell"><span>ز ذ ظ</span><code>Z</code></div>
+            <div class="ref-cell"><span>ك ق</span><code>K</code></div>
           </div>
-  </header>
-  <p class="tagline">مختبر المطابقة الصوتية للأسماء العربية والعابرة للغات (Cross-Script) بتعقيد O(n).</p>
+        </div>
+      </div>
 
-  <main class="container">
-    <nav class="segmented" role="tablist">
-      <button class="tab-btn active" data-tab="encode">التشفير والمراحل</button>
-      <button class="tab-btn" data-tab="compare">مقارنة اسمين</button>
-      <button class="tab-btn" data-tab="search">البحث السريع (Two-Stage)</button>
-    </nav>
-    <nav class="nav-list" role="tablist">
-      <button class="nav-item active" data-tab="encode"><span class="idx">01</span> التشفير والمراحل</button>
-      <button class="nav-item" data-tab="compare"><span class="idx">02</span> مقارنة اسمين</button>
-      <button class="nav-item" data-tab="search"><span class="idx">03</span> البحث في 52K اسم</button>
-    </nav>
+      <div class="rail-footer">
+        <div class="rail-links">
+          <a href="https://github.com/9050nasser/arphonex" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://pypi.org/project/arphonex/" target="_blank" rel="noopener">PyPI</a>
+          <a href="https://www.npmjs.com/package/arphonex" target="_blank" rel="noopener">npm</a>
+        </div>
+        <button id="theme-toggle" class="mode-btn">ليلي</button>
+      </div>
+    </aside>
 
-    <!-- TAB 1: ENCODE & PIPELINE -->
-    <section id="tab-encode" class="panel active">
-      <div class="card">
-        <label class="field-label" for="single-input">أدخل أي اسم أو نص عربي لتجربة التشفير الصوتي:</label>
-        <div class="input-wrap">
-          <input id="single-input" type="text" value="ناصر عبد الرحمن الشافعي"
-            placeholder="مثال: ناصر، إبراهيم، عبد الله، فؤاد..." />
-          <div class="ref-box">
-            <div class="ref-title">مرجع المجموعات الصوتية</div>
-            <div class="ref-grid">
-              <div class="ref-cell"><span>ا ع ء</span><code>A</code></div>
-              <div class="ref-cell"><span>ت ط</span><code>T</code></div>
-              <div class="ref-cell"><span>س ص ث</span><code>S</code></div>
-              <div class="ref-cell"><span>ج</span><code>J</code></div>
-              <div class="ref-cell"><span>ش</span><code>X</code></div>
-              <div class="ref-cell"><span>ح ه ة</span><code>H</code></div>
-              <div class="ref-cell"><span>خ غ</span><code>G</code></div>
-              <div class="ref-cell"><span>د ض</span><code>D</code></div>
-              <div class="ref-cell"><span>ز ذ ظ</span><code>Z</code></div>
-              <div class="ref-cell"><span>ك ق</span><code>K</code></div>
-            </div>
+    <main class="workspace">
+      <section id="tab-encode" class="panel active">
+        <div class="section-head">
+          <div>
+            <h2>التشفير الصوتي وتتبع المراحل</h2>
+            <p>شاهد كيف يتحول أي اسم عربي أو إنجليزي إلى مفتاح ASCII ثابت جاهز لفهرسة قواعد البيانات.</p>
           </div>
         </div>
 
-        <div class="presets">
-          <button class="chip" data-fill="ناصر">ناصر</button>
-          <button class="chip" data-fill="إبراهيم">إبراهيم</button>
-          <button class="chip" data-fill="عبد الله">عبد الله</button>
-          <button class="chip" data-fill="عبد الرحمن">عبد الرحمن</button>
-          <button class="chip" data-fill="مُحَمَّـــــدٌ">مُحَمَّـــــدٌ</button>
-          <button class="chip" data-fill="فؤاد وائل علاء">فؤاد وائل علاء</button>
-          <button class="chip" data-fill="أبو بكر الصديق">أبو بكر الصديق</button>
-          <div class="rail-footer">
-            <div class="rail-links">
-              <a href="https://github.com/9050nasser/arphonex" target="_blank" rel="noopener">GitHub</a>
-              <a href="https://pypi.org/project/arphonex/" target="_blank" rel="noopener">PyPI</a>
-              <a href="https://www.npmjs.com/package/arphonex" target="_blank" rel="noopener">npm</a>
-            </div>
-            <button id="theme-toggle" class="mode-btn">ليلي</button>
+        <div class="surface">
+          <label class="field-label" for="single-input">الاسم أو النص المُدخل</label>
+          <input id="single-input" type="text" value="ناصر عبد الرحمن الشافعي" placeholder="اكتب بالعربي أو الإنجليزي: ناصر، إبراهيم، Abdelrahman..." />
+
+          <div class="chip-row">
+            <button class="chip" data-fill="ناصر">ناصر</button>
+            <button class="chip" data-fill="Ibrahim">Ibrahim</button>
+            <button class="chip" data-fill="Abdelrahman">Abdelrahman</button>
+            <button class="chip" data-fill="عبد الله">عبد الله</button>
+            <button class="chip" data-fill="مُحَمَّـــــدٌ">مُحَمَّـــــدٌ</button>
+            <button class="chip" data-fill="فؤاد وائل علاء">فؤاد وائل علاء</button>
+            <button class="chip" data-fill="أبو بكر الصديق">أبو بكر الصديق</button>
           </div>
-          </aside>
 
-          <div class="controls-bar">
-            <div class="control-group">
-              <span>أقصى طول للكلمة (max_length):</span>
+          <div class="controls-strip">
+            <label class="ctrl">
+              <span>أقصى طول (max_length):</span>
               <input id="max-len" type="range" min="1" max="16" value="8" />
-              <span id="max-len-val" class="num-badge">8</span>
-              <!-- MAIN WORKSPACE -->
-              <main class="workspace">
-                <!-- TAB 1: ENCODE -->
-                <section id="tab-encode" class="panel active">
-                  <div class="section-head">
-                    <div>
-                      <h2>التشفير الصوتي وتتبع المراحل</h2>
-                      <p>شاهد كيف يتحول أي اسم عربي أو إنجليزي إلى مفتاح ASCII ثابت جاهز لفهرسة قواعد البيانات.</p>
-                    </div>
-                    <label class="control-group" style="cursor:pointer;">
-                      <input id="per-word" type="checkbox" checked />
-                      <span>تشفير كل كلمة على حدة (per_word)</span>
-                    </label>
-                    <label class="control-group" style="cursor:pointer;">
-                      <input id="cross-script" type="checkbox" checked />
-                      <span>دعم الإنجليزي (Cross-Script)</span>
-                    </label>
-                  </div>
+              <span id="max-len-val" class="mono-num">8</span>
+            </label>
+            <label class="ctrl">
+              <input id="per-word" type="checkbox" checked />
+              <span>تشفير كل كلمة (per_word)</span>
+            </label>
+            <label class="ctrl">
+              <input id="cross-script" type="checkbox" checked />
+              <span>دعم الإنجليزي (Cross-Script)</span>
+            </label>
+          </div>
+        </div>
 
-                  <div class="key-hero">
-                    <div class="surface">
-                      <label class="field-label" for="single-input">الاسم أو النص المُدخل</label>
-                      <input id="single-input" type="text" value="ناصر عبد الرحمن الشافعي"
-                        placeholder="اكتب بالعربي أو الإنجليزي: ناصر، إبراهيم، Abdelrahman..." />
+        <div class="key-stage">
+          <div>
+            <div class="field-label" style="margin-bottom:8px;">المفتاح الصوتي الناتج (ArPhonex Key)</div>
+            <div id="single-tiles" class="key-tiles"></div>
+          </div>
+          <button id="copy-key" class="btn">نسخ المفتاح</button>
+        </div>
 
-                      <div class="chip-row">
-                        <button class="chip" data-fill="ناصر">ناصر</button>
-                        <button class="chip" data-fill="Ibrahim">Ibrahim</button>
-                        <button class="chip" data-fill="Abdelrahman">Abdelrahman</button>
-                        <button class="chip" data-fill="عبد الله">عبد الله</button>
-                        <button class="chip" data-fill="مُحَمَّـــــدٌ">مُحَمَّـــــدٌ</button>
-                        <button class="chip" data-fill="فؤاد وائل علاء">فؤاد وائل علاء</button>
-                        <button class="chip" data-fill="أبو بكر الصديق">أبو بكر الصديق</button>
-                      </div>
+        <div class="ledger">
+          <div class="ledger-row">
+            <div class="ledger-label"><span class="n">01</span> تنظيف وتوحيد</div>
+            <div id="st-1" class="ledger-val">—</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label"><span class="n">02</span> دمج المركب + ال</div>
+            <div id="st-2" class="ledger-val">—</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label"><span class="n">03</span> التحويل الصوتي</div>
+            <div id="st-3" class="ledger-val mono">—</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label"><span class="n">04</span> الضغط والاختصار</div>
+            <div id="st-4" class="ledger-val mono">—</div>
+          </div>
+        </div>
+      </section>
 
-                      <div class="controls-strip">
-                        <label class="ctrl">
-                          <span>أقصى طول (max_length):</span>
-                          <input id="max-len" type="range" min="1" max="16" value="8" />
-                          <span id="max-len-val" class="mono-num">8</span>
-                        </label>
-                        <label class="ctrl">
-                          <input id="per-word" type="checkbox" checked />
-                          <span>تشفير كل كلمة (per_word)</span>
-                        </label>
-                        <label class="ctrl">
-                          <input id="cross-script" type="checkbox" checked />
-                          <span>دعم الإنجليزي (Cross-Script)</span>
-                        </label>
-                      </div>
-                    </div>
+      <section id="tab-compare" class="panel">
+        <div class="section-head">
+          <div>
+            <h2>مقارنة اسمين (عربي ↔ عربي / عربي ↔ إنجليزي)</h2>
+            <p>اختبر التطابق الصوتي ونسبة التشابه الهجينة (ArPhonex + Levenshtein).</p>
+          </div>
+        </div>
 
-                    <div class="key-stage">
-                      <div>
-                        <div class="key-hero-label">المفتاح الصوتي الناتج (ASCII Key)</div>
-                        <div id="single-key" class="key-hero-value">—</div>
-                        <div class="field-label" style="margin-bottom:8px;">المفتاح الصوتي الناتج (ArPhonex Key)</div>
-                        <div id="single-tiles" class="key-tiles"></div>
-                      </div>
-                      <button id="copy-key" class="btn">نسخ المفتاح</button>
-                    </div>
-
-                    <div class="pipeline">
-                      <div class="step-card">
-                        <div class="step-head"><span class="step-num">1</span>تنظيف وتوحيد الهمزات</div>
-                        <div id="st-1" class="step-val">—</div>
-                        <div class="ledger">
-                          <div class="ledger-row">
-                            <div class="ledger-label"><span class="n">01</span> تنظيف وتوحيد</div>
-                            <div id="st-1" class="ledger-val">—</div>
-                          </div>
-                          <div class="step-card">
-                            <div class="step-head"><span class="step-num">2</span>دمج المركب + حذف ال</div>
-                            <div id="st-2" class="step-val">—</div>
-                            <div class="ledger-row">
-                              <div class="ledger-label"><span class="n">02</span> دمج المركب + ال</div>
-                              <div id="st-2" class="ledger-val">—</div>
-                            </div>
-                            <div class="step-card">
-                              <div class="step-head"><span class="step-num">3</span>التحويل الصوتي</div>
-                              <div id="st-3" class="step-val mono">—</div>
-                              <div class="ledger-row">
-                                <div class="ledger-label"><span class="n">03</span> التحويل الصوتي</div>
-                                <div id="st-3" class="ledger-val mono">—</div>
-                              </div>
-                              <div class="step-card">
-                                <div class="step-head"><span class="step-num">4</span>الضغط والاختصار</div>
-                                <div id="st-4" class="step-val mono">—</div>
-                                <div class="ledger-row">
-                                  <div class="ledger-label"><span class="n">04</span> الضغط والاختصار</div>
-                                  <div id="st-4" class="ledger-val mono">—</div>
-                                </div>
-                              </div>
-                            </div>
-                </section>
-    </section>
-
-    <!-- TAB 2: COMPARE -->
-    <section id="tab-compare" class="panel">
-      <div class="card">
-        <div class="compare-grid">
-          <!-- TAB 2: COMPARE -->
-          <section id="tab-compare" class="panel">
-            <div class="section-head">
-              <div>
-                <label class="field-label" for="cmp-a">الاسم الأول (A)</label>
-                <input id="cmp-a" type="text" value="ناصر" />
-                <div id="cmp-key-a" class="mini-key">NSR</div>
-                <h2>مقارنة اسمين (عربي ↔ عربي / عربي ↔ إنجليزي)</h2>
-                <p>اختبر التطابق الصوتي ونسبة التشابه الهجينة (ArPhonex + Levenshtein).</p>
-              </div>
-              <div>
-                <label class="field-label" for="cmp-b">الاسم الثاني (B)</label>
-                <input id="cmp-b" type="text" value="ناسر" />
-                <div id="cmp-key-b" class="mini-key">NSR</div>
-              </div>
+        <div class="surface">
+          <div class="compare-grid">
+            <div>
+              <label class="field-label" for="cmp-a">الاسم الأول (A)</label>
+              <input id="cmp-a" type="text" value="إبراهيم" />
+              <div id="cmp-key-a" class="cmp-key">ABRHM</div>
             </div>
-
-            <div id="cmp-verdict" class="verdict match">
-              <span>✓ تطابق صوتي (MATCH)</span>
-              <span class="verdict-meta">Levenshtein Distance: 1</span>
+            <div>
+              <label class="field-label" for="cmp-b">الاسم الثاني (B)</label>
+              <input id="cmp-b" type="text" value="Ibrahim" />
+              <div id="cmp-key-b" class="cmp-key">ABRHM</div>
             </div>
-            <div class="surface">
-              <div class="compare-grid">
-                <div>
-                  <label class="field-label" for="cmp-a">الاسم الأول (A)</label>
-                  <input id="cmp-a" type="text" value="إبراهيم" />
-                  <div id="cmp-key-a" class="cmp-key">ABRHM</div>
-                </div>
-                <div>
-                  <label class="field-label" for="cmp-b">الاسم الثاني (B)</label>
-                  <input id="cmp-b" type="text" value="Ibrahim" />
-                  <div id="cmp-key-b" class="cmp-key">ABRHM</div>
-                </div>
-              </div>
+          </div>
 
-              <div class="presets">
-                <button class="chip" data-cmp="إبراهيم|Ibrahim">إبراهيم / Ibrahim</button>
-                <button class="chip" data-cmp="عبد الرحمن|Abdelrahman">عبد الرحمن / Abdelrahman</button>
-                <button class="chip" data-cmp="خالد|Khaled">خالد / Khaled</button>
-                <button class="chip" data-cmp="ناصر|ناسر">ناصر / ناسر</button>
-                <button class="chip" data-cmp="عبد الله|عبدالله">عبد الله / عبدالله</button>
-                <button class="chip" data-cmp="فؤاد|فواد">فؤاد / فواد</button>
-                <button class="chip" data-cmp="حامد|خالد">حامد ≠ خالد</button>
-                <button class="chip" data-cmp="عبد الرحمن|عبد الرحيم">عبد الرحمن ≠ عبد الرحيم</button>
-              </div>
-            </div>
-          </section>
           <div id="cmp-verdict" class="verdict-box match"></div>
 
-          <!-- TAB 3: TWO-STAGE SEARCH -->
-          <section id="tab-search" class="panel">
-            <div class="card">
-              <div class="card-header">
-                <h2 class="card-title">محاكاة البحث بمرحلتين (ArPhonex Blocking + Levenshtein Ranking)</h2>
-                <button id="toggle-add" class="btn">+ إضافة أسماء للداتابيز</button>
-                <div class="chip-row">
-                  <button class="chip" data-cmp="إبراهيم|Ibrahim">إبراهيم / Ibrahim</button>
-                  <button class="chip" data-cmp="عبد الرحمن|Abdelrahman">عبد الرحمن / Abdelrahman</button>
-                  <button class="chip" data-cmp="خالد|Khaled">خالد / Khaled</button>
-                  <button class="chip" data-cmp="ناصر|ناسر">ناصر / ناسر</button>
-                  <button class="chip" data-cmp="عبد الله|عبدالله">عبد الله / عبدالله</button>
-                  <button class="chip" data-cmp="فؤاد|فواد">فؤاد / فواد</button>
-                  <button class="chip" data-cmp="حامد|خالد">حامد ≠ خالد</button>
-                  <button class="chip" data-cmp="عبد الرحمن|عبد الرحيم">عبد الرحمن ≠ عبد الرحيم</button>
-                </div>
+          <div class="chip-row">
+            <button class="chip" data-cmp="إبراهيم|Ibrahim">إبراهيم / Ibrahim</button>
+            <button class="chip" data-cmp="عبد الرحمن|Abdelrahman">عبد الرحمن / Abdelrahman</button>
+            <button class="chip" data-cmp="خالد|Khaled">خالد / Khaled</button>
+            <button class="chip" data-cmp="ناصر|ناسر">ناصر / ناسر</button>
+            <button class="chip" data-cmp="عبد الله|عبدالله">عبد الله / عبدالله</button>
+            <button class="chip" data-cmp="فؤاد|فواد">فؤاد / فواد</button>
+            <button class="chip" data-cmp="حامد|خالد">حامد ≠ خالد</button>
+            <button class="chip" data-cmp="عبد الرحمن|عبد الرحيم">عبد الرحمن ≠ عبد الرحيم</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-search" class="panel">
+        <div class="section-head">
+          <div>
+            <h2>البحث الفوري بمرحلتين (52,272 اسم حقيقي)</h2>
+            <p>تصفية O(1) عبر الفهرس الصوتي متبوعة بترتيب دقيق بمسافة Levenshtein داخل المتصفح.</p>
+          </div>
+          <button id="toggle-add" class="btn">+ إضافة أسماء</button>
+        </div>
+
+        <div class="surface">
+          <label class="field-label" for="search-input">ابحث بالعربي (حتى بأخطاء إملائية) أو بالإنجليزي (Cross-Script)</label>
+          <input id="search-input" type="text" value="ناصر" placeholder="جرب: ناصر، ناسر، Nasser، Ibrahim، Abdelrahman، ابرهيم شافعي..." />
+
+          <div id="add-drawer" class="add-drawer">
+            <label class="field-label" for="new-names-input">أضف اسماً واحداً أو الصق قائمة أسماء (كل اسم في سطر):</label>
+            <textarea id="new-names-input" rows="3" placeholder="ناصر الدين الألباني&#10;أحمد عبد الناصر"></textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; flex-wrap:wrap;">
+              <span id="add-feedback" style="font-size:0.84rem; color:var(--ok); font-weight:600;"></span>
+              <div style="display:flex; gap:8px;">
+                <button id="reset-db" class="btn">استعادة</button>
+                <button id="add-names-btn" class="btn btn-accent">إضافة للفهرس</button>
               </div>
-          </section>
+            </div>
+          </div>
 
-          <div class="search-toolbar">
-            <div class="input-wrap">
-              <input id="search-input" type="text" value="ناصر"
-                placeholder="ابحث بأخطاء إملائية أو بدون همزات أو بدون ال..." />
-              <!-- TAB 3: TWO-STAGE SEARCH -->
-              <section id="tab-search" class="panel">
-                <div class="section-head">
-                  <div>
-                    <h2>البحث الفوري بمرحلتين (52,272 اسم حقيقي)</h2>
-                    <p>تصفية O(1) عبر الفهرس الصوتي متبوعة بترتيب دقيق بمسافة Levenshtein داخل المتصفح.</p>
-                  </div>
-                  <button id="toggle-add" class="btn">+ إضافة أسماء</button>
-                </div>
+          <div class="chip-row">
+            <button class="chip" data-search="ناصر">ناصر</button>
+            <button class="chip" data-search="ناسر">ناسر (خطأ إملائي)</button>
+            <button class="chip" data-search="Nasser">Nasser</button>
+            <button class="chip" data-search="Ibrahim">Ibrahim</button>
+            <button class="chip" data-search="Abdelrahman">Abdelrahman</button>
+            <button class="chip" data-search="ابرهيم شافعي">ابرهيم شافعي</button>
+            <button class="chip" data-search="فواد عبدالرحمن">فواد عبدالرحمن</button>
+          </div>
+        </div>
 
-                <div id="add-drawer" class="add-drawer">
-                  <label class="field-label" for="new-names-input">أضف اسماً واحداً أو الصق عدة أسماء (كل اسم في
-                    سطر):</label>
-                  <textarea id="new-names-input" rows="3"
-                    placeholder="مثال:&#10;ناصر الدين الألباني&#10;أحمد عبد الناصر&#10;مصطفى محمود"></textarea>
-                  <div class="add-actions">
-                    <span id="add-feedback" style="font-size:0.84rem; color:var(--ok); font-weight:600;"></span>
-                    <div style="display:flex; gap:8px;">
-                      <button id="reset-db" class="btn">استعادة الافتراضي</button>
-                      <button id="add-names-btn" class="btn btn-primary">حفظ في قاعدة البيانات</button>
-                      <div class="surface">
-                        <label class="field-label" for="search-input">ابحث بالعربي (حتى بأخطاء إملائية) أو بالإنجليزي
-                          (Cross-Script)</label>
-                        <input id="search-input" type="text" value="ناصر"
-                          placeholder="جرب: ناصر، ناسر، Nasser، Ibrahim، Abdelrahman، ابرهيم شافعي..." />
+        <div class="stats-strip">
+          <span id="search-key-info">مفتاح البحث: —</span>
+          <span id="search-stats">—</span>
+        </div>
 
-                        <div id="add-drawer" class="add-drawer">
-                          <label class="field-label" for="new-names-input">أضف اسماً واحداً أو الصق قائمة أسماء (كل اسم
-                            في سطر):</label>
-                          <textarea id="new-names-input" rows="3"
-                            placeholder="ناصر الدين الألباني&#10;أحمد عبد الناصر"></textarea>
-                          <div
-                            style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; flex-wrap:wrap;">
-                            <span id="add-feedback" style="font-size:0.84rem; color:var(--ok); font-weight:600;"></span>
-                            <div style="display:flex; gap:8px;">
-                              <button id="reset-db" class="btn">استعادة</button>
-                              <button id="add-names-btn" class="btn btn-accent">إضافة للفهرس</button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="presets">
-                        <button class="chip" data-search="ناصر">ناصر</button>
-                        <button class="chip" data-search="Nasser">Nasser (إنجليزي!)</button>
-                        <button class="chip" data-search="Ibrahim">Ibrahim (إنجليزي!)</button>
-                        <button class="chip" data-search="Abdelrahman">Abdelrahman (إنجليزي!)</button>
-                        <button class="chip" data-search="ابرهيم شافعي">ابرهيم شافعي</button>
-                        <button class="chip" data-search="فواد عبدالرحمن">فواد عبدالرحمن</button>
-                        <button class="chip" data-search="الهام كاسم">الهام كاسم</button>
-                        <div class="chip-row">
-                          <button class="chip" data-search="ناصر">ناصر</button>
-                          <button class="chip" data-search="ناسر">ناسر (خطأ إملائي)</button>
-                          <button class="chip" data-search="Nasser">Nasser</button>
-                          <button class="chip" data-search="Ibrahim">Ibrahim</button>
-                          <button class="chip" data-search="Abdelrahman">Abdelrahman</button>
-                          <button class="chip" data-search="ابرهيم شافعي">ابرهيم شافعي</button>
-                          <button class="chip" data-search="فواد عبدالرحمن">فواد عبدالرحمن</button>
-                        </div>
-                      </div>
-
-                      <div class="search-stats-bar">
-                        <div class="stats-strip">
-                          <span id="search-key-info">مفتاح البحث: —</span>
-                          <span id="search-stats">—</span>
-                        </div>
-
-                        <div id="search-results" class="results-list"></div>
-                      </div>
-              </section>
-  </main>
-  <div id="search-results"></div>
-  </section>
-  </main>
+        <div id="search-results"></div>
+      </section>
+    </main>
   </div>
 
   <script src="arphonex.js"></script>
   <script>
-    const { encode, explain, levenshtein } = window.ArPhonex;
     const { encode, explain, levenshtein, similarity } = window.ArPhonex;
 
     function escapeHtml(str) {
@@ -1603,236 +840,180 @@
         .replace(/'/g, "&#39;");
     }
 
-    // Theme toggle
     const themeBtn = document.getElementById("theme-toggle");
     themeBtn.addEventListener("click", () => {
       const html = document.documentElement;
       const isDark = html.getAttribute("data-theme") === "dark";
       html.setAttribute("data-theme", isDark ? "light" : "dark");
-      themeBtn.textContent = isDark ? "🌙" : "☀️";
       themeBtn.textContent = isDark ? "ليلي" : "ورقي";
     });
 
-    // Tabs switching
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      // Navigation switching
-      document.querySelectorAll(".nav-item").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-          document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
-          document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-        });
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
       });
+    });
 
-      // TAB 1: Single Encode & Pipeline
-      const singleInput = document.getElementById("single-input");
-      const maxLenInput = document.getElementById("max-len");
-      const maxLenVal = document.getElementById("max-len-val");
-      const perWordInput = document.getElementById("per-word");
-      const crossScriptInput = document.getElementById("cross-script");
-      const singleKeyEl = document.getElementById("single-key");
-      const singleTiles = document.getElementById("single-tiles");
-      const st1 = document.getElementById("st-1");
-      const st2 = document.getElementById("st-2");
-      const st3 = document.getElementById("st-3");
-      const st4 = document.getElementById("st-4");
-      let currentKey = "";
+    const singleInput = document.getElementById("single-input");
+    const maxLenInput = document.getElementById("max-len");
+    const maxLenVal = document.getElementById("max-len-val");
+    const perWordInput = document.getElementById("per-word");
+    const crossScriptInput = document.getElementById("cross-script");
+    const singleTiles = document.getElementById("single-tiles");
+    const st1 = document.getElementById("st-1");
+    const st2 = document.getElementById("st-2");
+    const st3 = document.getElementById("st-3");
+    const st4 = document.getElementById("st-4");
+    let currentKey = "";
 
-      function renderTiles(keyStr) {
-        if (!keyStr) {
-          singleTiles.innerHTML = `<span style="color:var(--muted); font-family:var(--font-mono);">—</span>`;
-          return;
-        }
-        singleTiles.innerHTML = Array.from(keyStr)
-          .map((ch) =>
-            ch === " "
-              ? `<span class="tile-gap"></span>`
-              : `<span class="tile">${escapeHtml(ch)}</span>`
-          )
-          .join("");
+    function renderTiles(keyStr) {
+      if (!keyStr) {
+        singleTiles.innerHTML = `<span style="color:var(--muted); font-family:var(--font-mono);">—</span>`;
+        return;
       }
+      singleTiles.innerHTML = Array.from(keyStr)
+        .map((ch) =>
+          ch === " "
+            ? `<span class="tile-gap"></span>`
+            : `<span class="tile">${escapeHtml(ch)}</span>`
+        )
+        .join("");
+    }
 
-      function updateSingle() {
-        const ml = Number(maxLenInput.value);
-        const pw = perWordInput.checked;
-        const cs = crossScriptInput.checked;
-        maxLenVal.textContent = ml;
-        const info = explain(singleInput.value, ml, pw, cs);
-        singleKeyEl.textContent = info.stage4 || "—";
-        currentKey = info.stage4;
-        renderTiles(info.stage4);
-        st1.textContent = info.stage1 || "—";
-        st2.textContent = info.stage2.length ? info.stage2.join(" · ") : "—";
-        st3.textContent = info.stage3.length ? info.stage3.join(" ") : "—";
-        st4.textContent = info.stage4 || "—";
+    function updateSingle() {
+      const ml = Number(maxLenInput.value);
+      const pw = perWordInput.checked;
+      const cs = crossScriptInput.checked;
+      maxLenVal.textContent = ml;
+      const info = explain(singleInput.value, ml, pw, cs);
+      currentKey = info.stage4;
+      renderTiles(info.stage4);
+      st1.textContent = info.stage1 || "—";
+      st2.textContent = info.stage2.length ? info.stage2.join(" · ") : "—";
+      st3.textContent = info.stage3.length ? info.stage3.join(" ") : "—";
+      st4.textContent = info.stage4 || "—";
+    }
+
+    singleInput.addEventListener("input", updateSingle);
+    maxLenInput.addEventListener("input", updateSingle);
+    perWordInput.addEventListener("change", updateSingle);
+    crossScriptInput.addEventListener("change", updateSingle);
+
+    document.getElementById("copy-key").addEventListener("click", () => {
+      if (!currentKey) return;
+      navigator.clipboard?.writeText(currentKey);
+      const btn = document.getElementById("copy-key");
+      btn.textContent = "تم النسخ ✓";
+      setTimeout(() => (btn.textContent = "نسخ المفتاح"), 1200);
+    });
+
+    document.querySelectorAll("[data-fill]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        singleInput.value = chip.dataset.fill;
+        updateSingle();
+      });
+    });
+
+    const cmpA = document.getElementById("cmp-a");
+    const cmpB = document.getElementById("cmp-b");
+    const cmpKeyA = document.getElementById("cmp-key-a");
+    const cmpKeyB = document.getElementById("cmp-key-b");
+    const cmpVerdict = document.getElementById("cmp-verdict");
+
+    function updateCompare() {
+      const a = cmpA.value;
+      const b = cmpB.value;
+      const ka = encode(a, 8, true, true);
+      const kb = encode(b, 8, true, true);
+      cmpKeyA.textContent = ka || "—";
+      cmpKeyB.textContent = kb || "—";
+
+      const dist = levenshtein(a.trim(), b.trim());
+      const simPct = Math.round(similarity(a, b, 8, true, true) * 100);
+
+      if (!ka && !kb) {
+        cmpVerdict.className = "verdict-box neutral";
+        cmpVerdict.innerHTML = "<span>أدخل اسمين للمقارنة</span>";
+      } else if (ka === kb) {
+        cmpVerdict.className = "verdict-box match";
+        cmpVerdict.innerHTML = `<span>✓ تطابق صوتي (MATCH)</span><div class="verdict-metrics"><span>Similarity: ${simPct}%</span><span>Edit Dist: ${dist}</span></div>`;
+      } else {
+        cmpVerdict.className = "verdict-box nomatch";
+        cmpVerdict.innerHTML = `<span>✕ لا يوجد تطابق (NO MATCH)</span><div class="verdict-metrics"><span>Similarity: ${simPct}%</span><span>Edit Dist: ${dist}</span></div>`;
       }
+    }
 
-      singleInput.addEventListener("input", updateSingle);
-      maxLenInput.addEventListener("input", updateSingle);
-      perWordInput.addEventListener("change", updateSingle);
-      crossScriptInput.addEventListener("change", updateSingle);
+    cmpA.addEventListener("input", updateCompare);
+    cmpB.addEventListener("input", updateCompare);
 
-      document.getElementById("copy-key").addEventListener("click", () => {
-        const val = singleKeyEl.textContent;
-        if (val && val !== "—") {
-          navigator.clipboard?.writeText(val);
-          const btn = document.getElementById("copy-key");
-          btn.textContent = "تم النسخ ✓";
-          setTimeout(() => (btn.textContent = "نسخ المفتاح"), 1300);
-        }
-        if (!currentKey) return;
-        navigator.clipboard?.writeText(currentKey);
-        const btn = document.getElementById("copy-key");
-        btn.textContent = "تم النسخ ✓";
-        setTimeout(() => (btn.textContent = "نسخ المفتاح"), 1200);
+    document.querySelectorAll("[data-cmp]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const [a, b] = chip.dataset.cmp.split("|");
+        cmpA.value = a;
+        cmpB.value = b;
+        updateCompare();
       });
+    });
 
-      document.querySelectorAll("[data-fill]").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          singleInput.value = chip.dataset.fill;
-          updateSingle();
-        });
-      });
-
-      // TAB 2: Compare A vs B
-      const cmpA = document.getElementById("cmp-a");
-      const cmpB = document.getElementById("cmp-b");
-      const cmpKeyA = document.getElementById("cmp-key-a");
-      const cmpKeyB = document.getElementById("cmp-key-b");
-      const cmpVerdict = document.getElementById("cmp-verdict");
-
-      function updateCompare() {
-        const a = cmpA.value;
-        const b = cmpB.value;
-        const ka = encode(a, 8, true, true);
-        const kb = encode(b, 8, true, true);
-        cmpKeyA.textContent = ka || "—";
-        cmpKeyB.textContent = kb || "—";
-
-        const dist = levenshtein(a.trim(), b.trim());
-        const simPct = Math.round(similarity(a, b, 8, true, true) * 100);
-
-        if (!ka && !kb) {
-          cmpVerdict.className = "verdict neutral";
-          cmpVerdict.className = "verdict-box neutral";
-          cmpVerdict.innerHTML = "<span>أدخل اسمين للمقارنة</span>";
-        } else if (ka === kb) {
-          cmpVerdict.className = "verdict match";
-          cmpVerdict.innerHTML = `<span>✓ تطابق صوتي (MATCH)</span><span class="verdict-meta">Levenshtein Distance: ${dist}</span>`;
-          cmpVerdict.className = "verdict-box match";
-          cmpVerdict.innerHTML = `<span>✓ تطابق صوتي (MATCH)</span><div class="verdict-metrics"><span>Similarity: ${simPct}%</span><span>Edit Dist: ${dist}</span></div>`;
-        } else {
-          cmpVerdict.className = "verdict nomatch";
-          cmpVerdict.innerHTML = `<span>✕ لا يوجد تطابق (NO MATCH)</span><span class="verdict-meta">Levenshtein Distance: ${dist}</span>`;
-          cmpVerdict.className = "verdict-box nomatch";
-          cmpVerdict.innerHTML = `<span>✕ لا يوجد تطابق (NO MATCH)</span><div class="verdict-metrics"><span>Similarity: ${simPct}%</span><span>Edit Dist: ${dist}</span></div>`;
-        }
-      }
-
-      cmpA.addEventListener("input", updateCompare);
-      cmpB.addEventListener("input", updateCompare);
-
-      document.querySelectorAll("[data-cmp]").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const [a, b] = chip.dataset.cmp.split("|");
-          cmpA.value = a;
-          cmpB.value = b;
-          updateCompare();
-        });
-      });
-
-      // TAB 3: Rich Arabic Directory (120+ realistic names) + Add Custom Names
-      // TAB 3: Two-Stage Search on 52k real Arabic names
-      const DEFAULT_NAMES = [
-        "ناصر محمد السيد", "ناصر الدين الشافعي", "ناصر عبد الرحمن المصري", "نصر الله منصور",
-        "جمال عبد الناصر", "أحمد ناصر الحسيني", "كريم ناصر الدين", "مصطفى نصر العربي",
-        "إبراهيم الشافعي", "إبراهيم السيد الشافعي", "إبراهيم مصطفى المصري", "إبراهيم أحمد سليمان",
-        "عبد الله المصري", "عبد الله السيد منصور", "عبد الله محمد القحطاني", "عبد الله يوسف العتيبي",
-        "عبد الرحمن الحسيني", "عبد الرحمن خالد الشافعي", "عبد الرحيم الحسيني", "عبد الرحيم محمد علي",
-        "عبد العزيز فؤاد", "عبد الفتاح السيسي", "عبد الكريم عثمان", "عبد الغفار محمود",
-        "فؤاد عبد الرحمن", "فؤاد عبد الرحيم", "فؤاد منصور المصري", "فؤاد إسماعيل",
-        "مُحَمَّد السيد", "محمود السيد", "محمد أحمد العربي", "محمد حسام الدين",
-        "محمد طارق الدسوقي", "محمد مصطفى كامل", "محمد صلاح غالي", "محمد علي كلاي",
-        "أحمد شوقي", "أحمد زويل", "أحمد خالد توفيق", "أحمد حسام ميدو",
-        "إلهام قاسم يوسف", "إلهام شاهين", "إلياس قاسم الشافعي", "إسماعيل ياسين",
-        "وائل رمضان منصور", "وائل منذر رمضان", "وائل غنيم", "وائل الإبراشي",
-        "فاطمة الحسيني", "فاطمة الزهراء علي", "فاطمة محمود السيد", "خديجة إسماعيل",
-        "عائشة عبد الرحمن", "سارة حسام الدين", "سارة أحمد المصري", "مروة مصطفى الشافعي",
-        "نورهان طارق", "ياسمين عبد العزيز", "مريم فؤاد", "مرام فؤاد",
-        "سلمى خالد منصور", "دينا عبد الله", "رانيا يوسف", "هبة الله محمد",
-        "شيماء إبراهيم", "وفاء عامر", "علاء الدين مصطفى", "علاء مبارك",
-        "أبو بكر الصديق", "أم كلثوم إبراهيم", "ذو الفقار علي", "خالد عبد العزيز",
-        "خالد بن الوليد", "حامد عبد العزيز", "حامد الشافعي", "جمال الدين الشافعي",
-        "جمال الغيطاني", "شمال العربي", "طارق عثمان سليمان", "طارق شوقي",
-        "ثروت صلاح الدين", "ثروت عكاشة", "سعيد عبد الفتاح", "سيد عبد الفتاح",
-        "سيد درويش", "سيد مكاوي", "يوسف إدريس", "يوسف شاهين",
-        "يوسف وهبي", "رمضان صبحي", "قاسم أمين", "منذر رياحنة",
-        "ياسر جلال", "ياسر القحطاني", "عمر الشريف", "عمر المختار",
-        "عمرو دياب", "عمرو موسى", "حسام حسن", "حسام غالي",
-        "حسن شحاتة", "حسين فهمي", "غسان كنفاني", "كريم عبد العزيز",
-        "كريم محمود", "شريف منير", "شريف إكرامي", "ماجد الكدواني",
-        "ماجد المصري", "تامر حسني", "ثامر العلي", "باسم يوسف",
-        "وليد سليمان", "أشرف عبد الباقي", "مصطفى شعبان", "هاني شاكر",
-        "هاني رمزي", "معتز الدمرداش", "زياد الرحباني", "ظافر العابدين",
-        "ذكي رستم", "زكي نجيب محمود", "رائد منصور", "نائل الشافعي"
+    const DEFAULT_NAMES = [
+      "ناصر محمد السيد", "ناصر الدين الشافعي", "ناصر عبد الرحمن المصري", "نصر الله منصور",
+      "جمال عبد الناصر", "أحمد ناصر الحسيني", "كريم ناصر الدين", "مصطفى نصر العربي",
+      "إبراهيم الشافعي", "إبراهيم السيد الشافعي", "إبراهيم مصطفى المصري", "إبراهيم أحمد سليمان",
       "عبد الله المصري", "عبد الله السيد منصور", "عبد الرحمن الحسيني", "عبد الرحيم الحسيني",
-        "فؤاد عبد الرحمن", "فؤاد عبد الرحيم", "مُحَمَّد السيد", "محمود السيد",
-        "إلهام قاسم يوسف", "إلياس قاسم الشافعي", "وائل رمضان منصور", "وائل منذر رمضان",
-        "فاطمة الحسيني", "خديجة إسماعيل", "سارة حسام الدين", "مروة مصطفى الشافعي",
-        "أبو بكر الصديق", "أم كلثوم إبراهيم", "خالد عبد العزيز", "حامد عبد العزيز",
-        "جمال الدين الشافعي", "شمال العربي", "طارق عثمان سليمان", "ثروت صلاح الدين"
-      ];
+      "فؤاد عبد الرحمن", "فؤاد عبد الرحيم", "مُحَمَّد السيد", "محمود السيد",
+      "إلهام قاسم يوسف", "إلياس قاسم الشافعي", "وائل رمضان منصور", "وائل منذر رمضان",
+      "فاطمة الحسيني", "خديجة إسماعيل", "سارة حسام الدين", "مروة مصطفى الشافعي",
+      "أبو بكر الصديق", "أم كلثوم إبراهيم", "خالد عبد العزيز", "حامد عبد العزيز",
+      "جمال الدين الشافعي", "شمال العربي", "طارق عثمان سليمان", "ثروت صلاح الدين"
+    ];
 
-      function buildIndex(list) {
-        const records = new Array(list.length);
-        const tokenIndex = new Map();
-        for (let i = 0; i < list.length; i++) {
-          const name = list[i];
-          const key = encode(name);
-          const tokens = key ? key.split(" ") : [];
-          records[i] = { name, key, tokens };
-          for (let t = 0; t < tokens.length; t++) {
-            const tok = tokens[t];
-            let bucket = tokenIndex.get(tok);
-            if (!bucket) {
-              bucket = [];
-              tokenIndex.set(tok, bucket);
-            }
-            bucket.push(i);
+    function buildIndex(list) {
+      const records = new Array(list.length);
+      const tokenIndex = new Map();
+      for (let i = 0; i < list.length; i++) {
+        const name = list[i];
+        const key = encode(name);
+        const tokens = key ? key.split(" ") : [];
+        records[i] = { name, key, tokens };
+        for (let t = 0; t < tokens.length; t++) {
+          const tok = tokens[t];
+          let bucket = tokenIndex.get(tok);
+          if (!bucket) {
+            bucket = [];
+            tokenIndex.set(tok, bucket);
           }
+          bucket.push(i);
         }
-        return { records, tokenIndex };
       }
+      return { records, tokenIndex };
+    }
 
-      let baseNames = [...DEFAULT_NAMES];
-      let db = buildIndex(baseNames);
+    let baseNames = [...DEFAULT_NAMES];
+    let db = buildIndex(baseNames);
 
-      const searchInput = document.getElementById("search-input");
-      const searchKeyInfo = document.getElementById("search-key-info");
-      const searchStats = document.getElementById("search-stats");
-      const searchResults = document.getElementById("search-results");
-      const addDrawer = document.getElementById("add-drawer");
-      const newNamesInput = document.getElementById("new-names-input");
-      const addFeedback = document.getElementById("add-feedback");
+    const searchInput = document.getElementById("search-input");
+    const searchKeyInfo = document.getElementById("search-key-info");
+    const searchStats = document.getElementById("search-stats");
+    const searchResults = document.getElementById("search-results");
+    const addDrawer = document.getElementById("add-drawer");
+    const newNamesInput = document.getElementById("new-names-input");
+    const addFeedback = document.getElementById("add-feedback");
 
-      // Automatically load the 52,154 real Arabic names dataset when served over HTTP(S)
-      async function loadFullDataset() {
-        try {
-          const res = await fetch("./arabic_names_52k.txt");
-          if (!res.ok) return;
-          const text = await res.text();
-          const lines = text.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-          if (lines.length > 1000) {
-            baseNames = Array.from(new Set([...DEFAULT_NAMES, ...lines]));
-            db = buildIndex(baseNames);
-            updateSearch();
-          }
-        } catch (_) {
-          // Fallback silently to DEFAULT_NAMES when opened via file://
+    async function loadFullDataset() {
+      try {
+        const res = await fetch("./arabic_names_52k.txt");
+        if (!res.ok) return;
+        const text = await res.text();
+        const lines = text.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        if (lines.length > 1000) {
+          baseNames = Array.from(new Set([...DEFAULT_NAMES, ...lines]));
+          db = buildIndex(baseNames);
+          updateSearch();
         }
-      } catch (_) { }
+      } catch (_) {}
     }
 
     document.getElementById("toggle-add").addEventListener("click", () => {
@@ -1841,10 +1022,6 @@
     });
 
     document.getElementById("add-names-btn").addEventListener("click", () => {
-      const lines = newNamesInput.value
-        .split(/\r?\n/)
-        .map((s) => s.trim())
-        .filter(Boolean);
       const lines = newNamesInput.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
       if (!lines.length) return;
       const existing = new Set(db.records.map((d) => d.name));
@@ -1852,7 +1029,6 @@
       if (added.length) {
         baseNames = [...added, ...baseNames];
         db = buildIndex(baseNames);
-        addFeedback.textContent = `✓ تمت إضافة ${added.length} اسم بنجاح (الإجمالي: ${db.records.length.toLocaleString()})`;
         addFeedback.textContent = `✓ تمت إضافة ${added.length} اسم (الإجمالي: ${db.records.length.toLocaleString()})`;
       } else {
         addFeedback.textContent = "الأسماء موجودة بالفعل.";
@@ -1876,17 +1052,14 @@
       const qTokens = qKey ? qKey.split(" ") : [];
       const totalCount = db.records.length;
 
-      searchKeyInfo.innerHTML = `مفتاح البحث (ArPhonex): <strong style="color:var(--primary);font-family:var(--font-mono);direction:ltr;display:inline-block;">${qKey || "—"}</strong>`;
       searchKeyInfo.innerHTML = `مفتاح البحث: <strong style="color:var(--accent);font-family:var(--font-mono);direction:ltr;display:inline-block;">${escapeHtml(qKey || "—")}</strong>`;
 
       if (!qTokens.length) {
         searchStats.textContent = `المُفهرس: ${totalCount.toLocaleString()} اسم عربي`;
-        searchResults.innerHTML = `<div class="empty-state">اكتب أي اسم في خانة البحث بالأعلى للتجربة على ${totalCount.toLocaleString()} اسم عربي.</div>`;
         searchResults.innerHTML = `<div class="empty-box">اكتب أي اسم بالعربي أو الإنجليزي للبحث الفوري في ${totalCount.toLocaleString()} اسم.</div>`;
         return;
       }
 
-      // Stage 1: O(1) Inverted Phonetic Index Blocking (exact token match, prefix fallback)
       let candidateIds = null;
       for (const qt of qTokens) {
         let hits = db.tokenIndex.get(qt);
@@ -1910,7 +1083,6 @@
         if (candidateIds.size === 0) break;
       }
 
-      // Stage 2: Re-ranking by Levenshtein distance (Top 50)
       const ranked = [];
       if (candidateIds && candidateIds.size > 0) {
         for (const id of candidateIds) {
@@ -1929,23 +1101,10 @@
       searchStats.textContent = `النتائج: ${ranked.length.toLocaleString()} من ${totalCount.toLocaleString()} اسم (${elapsedMs} ms)`;
 
       if (!shown.length) {
-        searchResults.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة صوتياً للمفتاح <strong style="font-family:var(--font-mono);">${qKey}</strong> — يمكنك إضافته من زر "+ إضافة أسماء للداتابيز" بالأعلى.</div>`;
         searchResults.innerHTML = `<div class="empty-box">لا توجد نتائج مطابقة للمفتاح <strong style="font-family:var(--font-mono);">${escapeHtml(qKey)}</strong>.</div>`;
         return;
       }
 
-      searchResults.innerHTML = shown
-        .map(
-          (r) => `
-          <div class="result-item">
-            <span class="result-name">${escapeHtml(r.name)}</span>
-            <div class="result-tags">
-              <span class="tag tag-key">${escapeHtml(r.key)}</span>
-              <span class="tag tag-dist">dist: ${Number(r.dist)}</span>
-            </div>
-          </div>`
-        )
-        .join("");
       searchResults.innerHTML = `
         <table class="results-table">
           <thead>
@@ -1957,15 +1116,15 @@
           </thead>
           <tbody>
             ${shown
-          .map(
-            (r) => `
+              .map(
+                (r) => `
               <tr>
                 <td class="cell-name">${escapeHtml(r.name)}</td>
                 <td><span class="cell-key">${escapeHtml(r.key)}</span></td>
                 <td class="cell-dist">dist: ${Number(r.dist)}</td>
               </tr>`
-          )
-          .join("")}
+              )
+              .join("")}
           </tbody>
         </table>`;
     }
@@ -1978,12 +1137,10 @@
       });
     });
 
-    // Initial render + load 52k dataset
     updateSingle();
     updateCompare();
     updateSearch();
     loadFullDataset();
   </script>
 </body>
-
 </html>
