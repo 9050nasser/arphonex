@@ -1,0 +1,4 @@
+# ArPhonex PostgreSQL Extension
+comment = 'Lightweight, deterministic, O(n) Arabic phonetic encoding algorithm'
+default_version = '0.2.0'
+relocatable = true

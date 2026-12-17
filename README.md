@@ -1,10 +1,15 @@
 # ArPhonex
 
+[![CI](https://github.com/9050nasser/arphonex/actions/workflows/ci.yml/badge.svg)](https://github.com/9050nasser/arphonex/actions/workflows/ci.yml)
+[![Live Playground](https://img.shields.io/badge/Playground-Live%20Demo-0f766e)](https://9050nasser.github.io/arphonex/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Parity](https://img.shields.io/badge/Parity-Python%20%7C%20PG16%20%7C%20JS%20%7C%20PHP-4338ca)](test_vectors.json)
+
 **Lightweight, deterministic, $O(n)$ Arabic phonetic encoding for database indexing and fuzzy search.**
 
 ArPhonex converts Arabic names and words into compact uppercase ASCII phonetic keys (`إبراهيم` / `ابرهيم` → `ABRHM`, `عبد الله` / `عبدالله` → `ABDLH`, `فؤاد` / `فواد` → `FD`) so you can index millions of Arabic records with a standard **B-Tree index** in PostgreSQL, MariaDB, or SQLite — with **zero external dependencies**.
 
-> **Cross-language parity:** Python, PostgreSQL 16 (PL/pgSQL), and JavaScript all pass 100% of the same language-agnostic Golden Test Suite ([`test_vectors.json`](test_vectors.json) — 127 assertions).
+> **Cross-language parity:** Python, PostgreSQL 16 (PL/pgSQL), JavaScript, and PHP all pass 100% of the same language-agnostic Golden Test Suite ([`test_vectors.json`](test_vectors.json) — 127 assertions).
 
 ---
 
@@ -82,6 +87,23 @@ const { encode } = require("./web/arphonex.js");
 
 console.log(encode("ناصر")); // "NSR"
 console.log(encode("ناسر")); // "NSR"
+```
+
+### PHP (Laravel / Composer)
+```php
+use ArPhonex\ArPhonex;
+
+ArPhonex::encode("إبراهيم"); // "ABRHM"
+ArPhonex::encode("ابرهيم");  // "ABRHM"
+```
+
+### PostgreSQL Extension Installation (PGXS)
+```bash
+cd sql && make && sudo make install
+```
+Then inside PostgreSQL:
+```sql
+CREATE EXTENSION arphonex;
 ```
 
 ### Interactive Web Playground

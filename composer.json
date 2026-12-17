@@ -1,0 +1,19 @@
+{
+  "name": "arphonex/arphonex",
+  "description": "Lightweight, deterministic, O(n) Arabic phonetic encoding algorithm for database indexing and fuzzy search.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["arabic", "phonetic", "soundex", "fuzzy-search", "nlp", "laravel"],
+  "require": {
+    "php": ">=8.1",
+    "ext-mbstring": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "ArPhonex\\": "php/"
+    }
+  },
+  "scripts": {
+    "test": "php php/test_vectors.php"
+  }
+}
