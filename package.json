@@ -1,6 +1,6 @@
 {
   "name": "arphonex",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Lightweight, deterministic, O(n) Arabic phonetic encoding algorithm for database indexing and fuzzy search.",
   "main": "web/arphonex.js",
   "files": [
@@ -24,7 +24,7 @@
   "homepage": "https://9050nasser.github.io/arphonex/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/9050nasser/arphonex.git"
+    "url": "git+https://github.com/9050nasser/arphonex.git"
   },
   "license": "MIT"
 }

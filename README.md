@@ -3,7 +3,7 @@
 [![CI](https://github.com/9050nasser/arphonex/actions/workflows/ci.yml/badge.svg)](https://github.com/9050nasser/arphonex/actions/workflows/ci.yml)
 [![Live Playground](https://img.shields.io/badge/Playground-Live%20Demo-0f766e)](https://9050nasser.github.io/arphonex/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Parity](https://img.shields.io/badge/Parity-Python%20%7C%20PG16%20%7C%20JS%20%7C%20PHP-4338ca)](test_vectors.json)
+[![Parity](https://img.shields.io/badge/Parity-Python%20%7C%20PG16%20%7C%20MySQL%20%7C%20JS%20%7C%20PHP%20%7C%20Go%20%7C%20C%23-4338ca)](test_vectors.json)
 
 **Lightweight, deterministic, $O(n)$ Arabic phonetic encoding for database indexing and fuzzy search.**
 
@@ -53,18 +53,21 @@ Evaluated on **52,154 unique real Arabic names** ([`datasets/arabic_names_52k.tx
 
 ## Quick Start
 
-### Python
+### Python (`pip install arphonex`)
 ```python
-from arphonex import encode
+from arphonex import encode, match, similarity, search
 
-encode("إبراهيم")          # "ABRHM"
-encode("ابرهيم")           # "ABRHM"
-encode("عبد الله")         # "ABDLH"
-encode("عبدالله")          # "ABDLH"
-encode("عبد الرحمن")       # "ABDLRHMN"
-encode("عبد الرحيم")       # "ABDLRHM" (distinct!)
-encode("حامد")             # "HMD"
-encode("خالد")             # "GLD" (distinct!)
+encode("إبراهيم")                                # "ABRHM"
+encode("Ibrahim", cross_script=True)             # "ABRHM" (Cross-Script!)
+match("عبد الرحمن", "Abdelrahman", cross_script=True)  # True
+similarity("إبراهيم", "ابرهيم")                  # 0.9143
+search("Nasser", ["ناصر محمد", "خالد علي"], cross_script=True)
+```
+
+### CLI (included with `pip install arphonex`)
+```bash
+arphonex "عبد الله الشافعي"              # ABDLH XFA
+arphonex -x -c "إبراهيم" "Ibrahim"       # MATCH | A=ABRHM | B=ABRHM | similarity=0.7000
 ```
 
 ### PostgreSQL (Two-Stage Search with B-Tree Index)

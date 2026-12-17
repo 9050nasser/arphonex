@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arphonex"
-version = "0.2.0"
+version = "0.3.0"
 description = "Lightweight, deterministic, O(n) Arabic phonetic encoding algorithm for database indexing and fuzzy search."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -30,6 +30,9 @@ classifiers = [
 Homepage = "https://9050nasser.github.io/arphonex/"
 Repository = "https://github.com/9050nasser/arphonex"
 Issues = "https://github.com/9050nasser/arphonex/issues"
+
+[project.scripts]
+arphonex = "arphonex:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]

@@ -44,6 +44,16 @@ jobs:
           extensions: mbstring
       - run: php php/test_vectors.php
 
+  go:
+    name: Go (Golden Suite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - run: cd go && go test -v ./...
+
   postgres:
     name: PostgreSQL 16 (Golden Suite Parity)
     runs-on: ubuntu-latest

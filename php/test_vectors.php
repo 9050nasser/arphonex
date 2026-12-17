@@ -41,4 +41,20 @@ foreach ($vectors['single_cases'] as $c) {
     $count++;
 }
 
+foreach ($vectors['cross_script_pairs'] as $c) {
+    $ar = ArPhonex::encode($c['arabic'], 8, true, true);
+    $lat = ArPhonex::encode($c['latin'], 8, true, true);
+    if ($ar !== $c['expected'] || $lat !== $c['expected'] || !ArPhonex::match($c['arabic'], $c['latin'], 8, true, true)) {
+        fwrite(STDERR, "FAIL cross: {$c['arabic']} ({$ar}) vs {$c['latin']} ({$lat}), expected {$c['expected']}\n");
+        exit(1);
+    }
+    $count += 2;
+}
+
+$sr = ArPhonex::search('Ibrahim', ['إبراهيم الشافعي', 'خالد المصري'], 5, 8, true);
+if (empty($sr) || $sr[0]['name'] !== 'إبراهيم الشافعي') {
+    fwrite(STDERR, "FAIL search cross-script\n");
+    exit(1);
+}
+
 echo "[OK] PHP passed 100% of Golden Test Suite ({$count} assertions)\n";

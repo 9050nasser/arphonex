@@ -6,7 +6,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { encode } = require("./arphonex.js");
+const { encode, match, similarity, search } = require("./arphonex.js");
 
 const vectorsPath = path.join(__dirname, "..", "test_vectors.json");
 const vectors = JSON.parse(fs.readFileSync(vectorsPath, "utf8"));
@@ -36,5 +36,18 @@ for (const c of vectors.single_cases) {
   );
   count += 1;
 }
+
+for (const c of vectors.cross_script_pairs) {
+  assert.equal(encode(c.arabic, 8, true, true), c.expected, `cross ar failed: ${c.arabic}`);
+  assert.equal(encode(c.latin, 8, true, true), c.expected, `cross lat failed: ${c.latin}`);
+  assert.equal(match(c.arabic, c.latin, 8, true, true), true);
+  count += 2;
+}
+
+assert.equal(similarity("محمد", "محمد"), 1);
+assert.ok(similarity("إبراهيم", "ابرهيم") >= 0.7);
+assert.ok(similarity("حامد", "خالد") < 0.7);
+const sr = search("Ibrahim", ["إبراهيم الشافعي", "خالد المصري"], 5, 8, true);
+assert.equal(sr[0].name, "إبراهيم الشافعي");
 
 console.log(`[OK] JS passed 100% of Golden Test Suite (${count} assertions)`);

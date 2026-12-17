@@ -714,12 +714,12 @@
       <div class="brand">
         <div class="logo">APx</div>
         <div class="brand-text">
-          <h1>ArPhonex <span class="ver-pill">v0.2</span></h1>
+          <h1>ArPhonex <span class="ver-pill">v0.3</span></h1>
           <span class="sub">خوارزمية المطابقة الصوتية للأسماء العربية</span>
         </div>
       </div>
       <div class="top-actions">
-        <span class="meta-tag">O(n) · 52K Names · Python = PG16 = JS = PHP</span>
+        <span class="meta-tag">O(n) · 52K Names · Cross-Script · Py/PG/JS/PHP/Go/C#</span>
         <button id="theme-toggle" class="theme-btn" title="تبديل الوضع الليلي / النهاري">🌙</button>
       </div>
     </div>
@@ -760,6 +760,10 @@
           <label class="control-group" style="cursor:pointer;">
             <input id="per-word" type="checkbox" checked />
             <span>تشفير كل كلمة على حدة (per_word)</span>
+          </label>
+          <label class="control-group" style="cursor:pointer;">
+            <input id="cross-script" type="checkbox" checked />
+            <span>دعم الإنجليزي (Cross-Script)</span>
           </label>
         </div>
 
@@ -814,14 +818,13 @@
         </div>
 
         <div class="presets">
+          <button class="chip" data-cmp="إبراهيم|Ibrahim">إبراهيم / Ibrahim</button>
+          <button class="chip" data-cmp="عبد الرحمن|Abdelrahman">عبد الرحمن / Abdelrahman</button>
+          <button class="chip" data-cmp="خالد|Khaled">خالد / Khaled</button>
           <button class="chip" data-cmp="ناصر|ناسر">ناصر / ناسر</button>
-          <button class="chip" data-cmp="إبراهيم|ابرهيم">إبراهيم / ابرهيم</button>
           <button class="chip" data-cmp="عبد الله|عبدالله">عبد الله / عبدالله</button>
           <button class="chip" data-cmp="فؤاد|فواد">فؤاد / فواد</button>
-          <button class="chip" data-cmp="إلهام|الهام">إلهام / الهام</button>
-          <button class="chip" data-cmp="منذر|منزر">منذر / منزر</button>
           <button class="chip" data-cmp="حامد|خالد">حامد ≠ خالد</button>
-          <button class="chip" data-cmp="جمال|شمال">جمال ≠ شمال</button>
           <button class="chip" data-cmp="عبد الرحمن|عبد الرحيم">عبد الرحمن ≠ عبد الرحيم</button>
         </div>
       </div>
@@ -857,13 +860,12 @@
 
         <div class="presets">
           <button class="chip" data-search="ناصر">ناصر</button>
-          <button class="chip" data-search="ناسر">ناسر (بخطأ إملائي)</button>
+          <button class="chip" data-search="Nasser">Nasser (إنجليزي!)</button>
+          <button class="chip" data-search="Ibrahim">Ibrahim (إنجليزي!)</button>
+          <button class="chip" data-search="Abdelrahman">Abdelrahman (إنجليزي!)</button>
           <button class="chip" data-search="ابرهيم شافعي">ابرهيم شافعي</button>
-          <button class="chip" data-search="عبدالله مصري">عبدالله مصري</button>
           <button class="chip" data-search="فواد عبدالرحمن">فواد عبدالرحمن</button>
           <button class="chip" data-search="الهام كاسم">الهام كاسم</button>
-          <button class="chip" data-search="وايل رمدان">وايل رمدان</button>
-          <button class="chip" data-search="ساره حسام">ساره حسام</button>
         </div>
 
         <div class="search-stats-bar">
@@ -913,6 +915,7 @@
     const maxLenInput = document.getElementById("max-len");
     const maxLenVal = document.getElementById("max-len-val");
     const perWordInput = document.getElementById("per-word");
+    const crossScriptInput = document.getElementById("cross-script");
     const singleKeyEl = document.getElementById("single-key");
     const st1 = document.getElementById("st-1");
     const st2 = document.getElementById("st-2");
@@ -922,8 +925,9 @@
     function updateSingle() {
       const ml = Number(maxLenInput.value);
       const pw = perWordInput.checked;
+      const cs = crossScriptInput.checked;
       maxLenVal.textContent = ml;
-      const info = explain(singleInput.value, ml, pw);
+      const info = explain(singleInput.value, ml, pw, cs);
       singleKeyEl.textContent = info.stage4 || "—";
       st1.textContent = info.stage1 || "—";
       st2.textContent = info.stage2.length ? info.stage2.join(" · ") : "—";
@@ -934,6 +938,7 @@
     singleInput.addEventListener("input", updateSingle);
     maxLenInput.addEventListener("input", updateSingle);
     perWordInput.addEventListener("change", updateSingle);
+    crossScriptInput.addEventListener("change", updateSingle);
 
     document.getElementById("copy-key").addEventListener("click", () => {
       const val = singleKeyEl.textContent;
@@ -962,8 +967,8 @@
     function updateCompare() {
       const a = cmpA.value;
       const b = cmpB.value;
-      const ka = encode(a);
-      const kb = encode(b);
+      const ka = encode(a, 8, true, true);
+      const kb = encode(b, 8, true, true);
       cmpKeyA.textContent = ka || "—";
       cmpKeyB.textContent = kb || "—";
 
@@ -1111,7 +1116,7 @@
     function updateSearch() {
       const q = searchInput.value.trim();
       const t0 = performance.now();
-      const qKey = encode(q);
+      const qKey = encode(q, 8, true, true);
       const qTokens = qKey ? qKey.split(" ") : [];
       const totalCount = db.records.length;
 
