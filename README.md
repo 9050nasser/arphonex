@@ -36,6 +36,15 @@ Evaluated on 90 labeled Arabic name pairs (45 true phonetic/orthographic variant
 | Classic Arabic Soundex | 70.97% | 48.89% | 57.89% | 20.00% (9/45) |
 | **ArPhonex v0.2** | **97.83%** | **100.00%** | **98.90%** | **2.22% (1/45)** |
 
+### Large-Scale Real-World Evaluation (`python benchmarks/large_scale_eval.py`)
+Evaluated on **52,154 unique real Arabic names** ([`datasets/arabic_names_52k.txt`](datasets/arabic_names_52k.txt)) with **50,000 noisy realistic queries** (missing hamzas/diacritics, `ة`/`ه`, `ى`/`ي`, `ق`/`ك`, `ص`/`س`, `ذ`/`ز`, `ض`/`د`, `ط`/`ت`, compound spacing & `ال` variations):
+
+| Algorithm | Recall (50k queries) | Avg Candidates | P99 Bucket | Max Bucket | Scan Skipped | Throughput (Python) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Simple Normalization | 79.68% | 1.3 | 3 | 10 | 99.998% | 753,110 names/s |
+| Classic Arabic Soundex | 89.89% | 53.1 | 64 | 323 | 99.992% | 258,107 names/s |
+| **ArPhonex v0.2** | **99.86%** | **13.6** | **29** | **96** | **99.995%** | **317,695 names/s** |
+
 ### Performance
 - **Python (`python benchmark.py`):** **162,171 full 3-word Arabic names/sec** (`6.17 µs/name`), verified linear $O(n)$ scaling up to 300,000-char strings.
 - **PostgreSQL 16 (`python sql/test_postgres.py`):** Two-Stage Search (`arphonex_encode` B-Tree index + `levenshtein` ranking) across **100,000 Arabic full names** executes in **1.55 ms** (`0.11 ms` index lookup).

@@ -31,6 +31,14 @@ DATASETS_DIR = ROOT / "datasets"
 
 
 def load_real_names() -> list[str]:
+    curated = DATASETS_DIR / "arabic_names_52k.txt"
+    if curated.exists():
+        return [
+            line.strip()
+            for line in curated.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+
     names: list[str] = []
 
     f1 = DATASETS_DIR / "mdanok_arabic_names" / "Names" / "Full-Names-List.txt"
