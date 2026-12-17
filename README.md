@@ -85,7 +85,7 @@ console.log(encode("ناسر")); // "NSR"
 ```
 
 ### Interactive Web Playground
-Open [`web/index.html`](web/index.html) directly in your browser (or run `python -m http.server 8765 --directory web`) to visualize the 4-stage pipeline, compare two names, and test Two-Stage Search live.
+Try it live at **https://9050nasser.github.io/arphonex/** (or open [`web/index.html`](web/index.html) locally) to visualize the 4-stage pipeline, compare two names, and test Two-Stage Search live.
 
 ---
 
